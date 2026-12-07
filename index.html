@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Junior Science Olympiad practice for grades 7–9: three 40-question exam papers, practice by topic, flashcards.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Olympiad">
+<meta name="theme-color" content="#12161d">
+<title>Olympiad Science Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, clear and encouraging for a 12–15-year-old
+   IDEA a periodic table: every topic is an element tile, coloured by its subject family
+   PICTURE the topic table itself, each tile's meter filling as accuracy grows; a question is one big lab card
+   COLOUR white (night: ink) ground; cobalt physics, violet earth & space, burnt-orange chemistry, leaf-green biology, slate skills
+   TYPE Lexend 700 for titles and symbols, Lexend 400 for text, Noto Sans Arabic for Arabic
+   LAYOUT ink header with tabs; tiles 5–7 across on iPad, 2 on a phone; questions in one centred column */
+:root{color-scheme:light;--bg:#fff;--ink:#12161d;--mute:#566070;--line:#dde2ea;--soft:#f2f4f8;--hd:#12161d;--acc:#1d4ed8;--ok:#0f8a4c;--bad:#c62828;--phy:#1d4ed8;--ear:#6d28d9;--che:#c2410c;--bio:#15803d;--ski:#374151}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1218;--ink:#eef1f6;--mute:#a3adbb;--line:#2a313d;--soft:#171c25;--hd:#1a202b;--acc:#8fb0ff;--ok:#3fcf86;--bad:#ff7b7b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1218;--ink:#eef1f6;--mute:#a3adbb;--line:#2a313d;--soft:#171c25;--hd:#1a202b;--acc:#8fb0ff;--ok:#3fcf86;--bad:#ff7b7b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.ar{font-family:"Noto Sans Arabic",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--hd);color:#fff;padding:14px max(4vw,16px) 0}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;max-width:1180px;margin:0 auto}
+.brand{font-weight:700;font-size:20px;line-height:1.2}
+.brand small{display:block;font-weight:400;font-size:13px;color:#b8c0cc;margin-top:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:0;background:transparent;color:#dfe4ec;padding:10px 14px;border-radius:12px;min-height:44px;font-size:16px}
+.tab.on{background:#fff;color:#12161d;font-weight:600}
+.stripe{display:flex;height:6px;margin:14px calc(-1 * max(4vw,16px)) 0}
+.stripe i{flex:1}
+</style>
+<header>
+  <div class="hd">
+    <div class="brand">Junior Science Olympiad<small>Grades 7–9 practice: physics, chemistry, biology, earth &amp; space</small></div>
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab" data-act="tab" data-k="topics">Topics</button>
+      <button class="tab" data-act="tab" data-k="exam">Exam papers</button>
+      <button class="tab" data-act="tab" data-k="cards">Flashcards</button>
+      <button class="tab" data-act="tab" data-k="prog">Progress</button>
+    </nav>
+  </div>
+  <div class="stripe" aria-hidden="true"><i style="background:var(--phy)"></i><i style="background:var(--ear)"></i><i style="background:var(--che)"></i><i style="background:var(--bio)"></i><i style="background:var(--ski)"></i></div>
+</header>
+<style>
+main{max-width:1180px;margin:0 auto;padding:24px max(4vw,16px) 56px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;line-height:1.2;margin:28px 0 10px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.small{font-size:14px;color:var(--mute);margin:6px 0}
+.note{font-size:14px;color:var(--mute);margin-top:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 18px}
+.btn{border:2px solid var(--line);background:var(--soft);border-radius:14px;padding:11px 18px;min-height:50px;font-weight:600;font-size:16px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:16px;padding:10px 10px 10px 16px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-radius:14px;padding:12px;color:#fff;min-height:156px;transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.tile .num{position:absolute;top:10px;right:12px;font-size:13px;opacity:.85}
+.tile .sym{font-size:34px;font-weight:700;line-height:1;margin:6px 0 8px}
+.tile .tn{font-size:15px;font-weight:600;line-height:1.25}
+.tile .ar{font-size:13px;opacity:.92;width:100%}
+.tile .meter{display:block;margin-top:auto;width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.meter i{display:block;height:100%;background:#fff}
+.tile .acc{font-size:13px;opacity:.92}
+.phy{background:var(--phy)}.ear{background:var(--ear)}.che{background:var(--che)}.bio{background:var(--bio)}.ski{background:var(--ski)}
+</style>
+<main id="app"><p class="lead">Loading the questions…</p></main>
+<style>
+.qwrap{max-width:780px;margin:0 auto}
+.qtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.back{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:8px 14px;font-size:15px}
+.tag{display:inline-block;color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.count{margin-left:auto;color:var(--mute);font-size:15px;white-space:nowrap}
+.timer{color:var(--ink);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.qtop.stick{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:-10px 0 10px;border-bottom:2px solid var(--line)}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.qcard{background:var(--soft);border-radius:18px;padding:clamp(18px,3vw,28px);margin-bottom:12px}
+.qtext{font-size:clamp(19px,2.6vw,24px);line-height:1.4;font-weight:500;margin:0}
+.opts{display:grid;gap:10px;margin:14px 0 16px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:13px 16px;min-height:60px;font-size:18px;line-height:1.35}
+.opt b{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--soft);font-size:15px}
+.opt span{flex:1}
+.opt em{font-style:normal;font-weight:700;font-size:20px}
+.opt:disabled{cursor:default;color:inherit}
+.opt.sel{border-color:var(--acc);background:rgba(29,78,216,.12)}
+.opt.sel b{background:var(--acc);color:#fff}
+.opt.ok{border-color:var(--ok);background:rgba(15,138,76,.12)}
+.opt.ok em{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:rgba(198,40,40,.10)}
+.opt.bad em{color:var(--bad)}
+.opt.dim{opacity:.55}
+.link{background:none;border:0;color:var(--acc);text-decoration:underline;padding:8px 0;min-height:44px;font-size:16px}
+.hint{background:var(--soft);border-radius:12px;padding:10px 14px;margin:0 0 6px}
+.fb{border:2px solid;border-radius:14px;padding:12px 16px;margin:4px 0 14px}
+.fb.good{border-color:var(--ok)}.fb.poor{border-color:var(--bad)}
+.fb strong{display:block;font-size:19px}
+.fb p{margin:6px 0 0}
+.wide{width:100%}
+.nav{display:flex;flex-wrap:wrap;gap:10px}
+.fin{margin-left:auto}
+.confirm{border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin:14px 0}
+.confirm p{margin:0 0 8px}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin:8px 0 18px}
+.numgrid button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:15px}
+.numgrid .done{background:var(--soft);font-weight:700}
+.numgrid .cur{border-color:var(--ink)}
+.score{font-size:clamp(64px,12vw,96px);font-weight:700;line-height:1;letter-spacing:-.03em;margin:4px 0 8px}
+.score span{font-size:.45em;color:var(--mute);font-weight:600}
+.subbars{max-width:640px}
+.subbars .r{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.track{display:block;height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%}
+.v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.miss{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.miss li{border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.miss p{margin:6px 0}
+.mq{font-weight:600;font-size:18px}
+.ex{color:var(--mute)}
+.ok-t{color:var(--ok)}.bad-t{color:var(--bad)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0 18px}
+.big{display:flex;align-items:center;gap:16px;text-align:left;border:0;border-radius:18px;padding:18px 20px;background:var(--ink);color:var(--bg);min-height:116px}
+.big.alt{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
+.big .bn{font-size:52px;font-weight:700;line-height:1;flex:none}
+.big span{font-size:16px;line-height:1.4}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:8px 0 6px}
+.stats div{display:flex;flex-direction:column;background:var(--soft);border-radius:14px;padding:14px 16px}
+.stats .bn{font-size:34px;font-weight:700;line-height:1.1}
+.stats span:last-child{color:var(--mute);font-size:14px}
+.weak{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:640px}
+.weak li{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px}
+.card{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;width:100%;max-width:760px;min-height:300px;margin:8px 0 12px;border:2px solid var(--line);border-radius:22px;padding:28px 22px;background:var(--soft);text-align:center}
+.card .face{font-size:clamp(22px,3.6vw,32px);font-weight:600;line-height:1.3}
+.card .side{font-size:14px;color:var(--mute)}
+.card.flip{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card.flip .side{color:inherit;opacity:.75}
+.cardbtns{max-width:760px}
+.cardbtns .btn{flex:1}
+@media (max-width:600px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{min-height:140px}
+.tile .sym{font-size:30px}
+.opt{font-size:17px;padding:12px 14px}
+.fin{margin-left:0}
+.count{margin-left:0}
+.subbars .r{grid-template-columns:7em minmax(0,1fr) 3.5em}
+}
+</style>
+<script>
+{
+/*DATA*/
+const SUB = {P:['Physics','phy'], E:['Earth & space','ear'], C:['Chemistry','che'], B:['Biology','bio'], S:['Skills','ski']};
+const T = [
+ ['mea','P','Mu','Measurement & units','القياس والوحدات'],
+ ['den','P','De','Density & floating','الكثافة والطفو'],
+ ['mot','P','Mo','Motion & speed','الحركة والسرعة'],
+ ['for','P','Fo','Forces & moments','القوى والعزوم'],
+ ['pre','P','Pr','Pressure','الضغط'],
+ ['ene','P','En','Energy & power','الطاقة والقدرة'],
+ ['ele','P','El','Electricity','الكهرباء'],
+ ['mag','P','Ma','Magnetism','المغناطيسية'],
+ ['sou','P','So','Sound','الصوت'],
+ ['lig','P','Li','Light','الضوء'],
+ ['hea','P','He','Heat transfer','انتقال الحرارة'],
+ ['spa','E','Sp','Earth & space','الأرض والفضاء'],
+ ['par','C','Pa','Particles & states','الجسيمات وحالات المادة'],
+ ['ato','C','At','Atoms & periodic table','الذرة والجدول الدوري'],
+ ['mix','C','Mx','Mixtures & separation','المخاليط وفصلها'],
+ ['rea','C','Re','Chemical reactions','التفاعلات الكيميائية'],
+ ['aci','C','Ac','Acids, alkalis & salts','الأحماض والقلويات والأملاح'],
+ ['met','C','Mt','Metals & reactivity','الفلزات والنشاط الكيميائي'],
+ ['rat','C','Ra','Rates of reaction','سرعة التفاعل'],
+ ['air','C','Ai','Air, fuels & pollution','الهواء والوقود والتلوث'],
+ ['cel','B','Ce','Cells & microscopes','الخلايا والمجهر'],
+ ['nut','B','Nu','Food & digestion','الغذاء والهضم'],
+ ['cir','B','Ci','Heart & blood','القلب والدم'],
+ ['bre','B','Br','Breathing & respiration','التنفس والتبادل الغازي'],
+ ['pla','B','Pl','Plants','النبات'],
+ ['eco','B','Ec','Ecology','علم البيئة'],
+ ['gen','B','Ge','Genetics & classification','الوراثة والتصنيف'],
+ ['hel','B','Hl','Health & microbes','الصحة والميكروبات'],
+ ['ski','S','Sk','Investigations & data','المهارات العلمية']
+];
+/* Each question: [topic, question, [correct answer, wrong, wrong, wrong], explanation, hint]. Options are shuffled on screen. */
+const RAW = [
+ ["mea","How many metres are there in 2.5 km?",["2,500 m","250 m","25,000 m","0.0025 m"],"Kilo means 1,000, so 2.5 × 1,000 = 2,500 m.","Kilo- means one thousand."],
+ ["mea","Which is the SI unit of force?",["Newton (N)","Kilogram (kg)","Joule (J)","Watt (W)"],"Force is measured in newtons. Mass is in kilograms, energy in joules and power in watts."],
+ ["mea","Which instrument measures the diameter of a thin wire most precisely?",["Micrometer screw gauge","Metre rule","Tape measure","Measuring cylinder"],"A micrometer reads to about 0.01 mm; a metre rule only to 1 mm."],
+
+ ["den","A block has a mass of 60 g and a volume of 75 cm³. What happens when it is put in water (density 1 g/cm³)?",["It floats with about 80% of its volume under water","It sinks, because its mass is more than 50 g","It floats with about 20% of its volume under water","It floats with exactly half of it under water"],"Density = 60 ÷ 75 = 0.8 g/cm³, less than water, so it floats. The fraction under water = 0.8 ÷ 1 = 80%.","Work out density = mass ÷ volume first."],
+ ["den","A stone is lowered into a measuring cylinder and the water rises from 50 cm³ to 70 cm³. The stone's mass is 60 g. What is its density?",["3 g/cm³","1.2 g/cm³","0.86 g/cm³","20 g/cm³"],"Volume = 70 − 50 = 20 cm³. Density = 60 ÷ 20 = 3 g/cm³.","The stone's volume is the rise in the water level."],
+ ["den","An ice cube floats in a glass filled to the brim with water. What happens to the water level as the ice melts?",["It stays the same","It rises and spills over","It falls","It rises, then falls"],"Floating ice pushes aside exactly its own weight of water. When it melts it becomes that same amount of water, so the level doesn't change."],
+ ["den","A ship sails from a river into the sea. Sea water is denser than river water. What happens to the ship?",["It floats a little higher","It sinks a little lower","Nothing changes","It sinks"],"Denser water gives the same upthrust while the ship pushes aside less volume, so it rises slightly."],
+
+ ["mot","A car drives 60 km at 60 km/h, then another 60 km at 30 km/h. What is its average speed for the whole trip?",["40 km/h","45 km/h","50 km/h","35 km/h"],"The trip takes 1 h + 2 h = 3 h for 120 km, so 40 km/h. Averaging the two speeds (45) is the trap.","Average speed = total distance ÷ total time."],
+ ["mot","A car speeds up from 0 to 20 m/s in 5 s. What is its acceleration?",["4 m/s²","100 m/s²","0.25 m/s²","20 m/s²"],"Acceleration = change in speed ÷ time = 20 ÷ 5 = 4 m/s²."],
+ ["mot","On a speed–time graph, what does the area under the line show?",["The distance travelled","The acceleration","The time taken","The average speed"],"Speed × time = distance, so the area is the distance. The slope (gradient) is the acceleration."],
+ ["mot","What is 72 km/h in m/s?",["20 m/s","72 m/s","259.2 m/s","7.2 m/s"],"72 km/h = 72,000 m in 3,600 s = 20 m/s. Shortcut: divide km/h by 3.6.","Divide by 3.6."],
+
+ ["for","On a seesaw, a 30 kg child sits 2 m from the pivot. Where must a 40 kg child sit on the other side to balance it?",["1.5 m from the pivot","About 2.7 m from the pivot","1 m from the pivot","2 m from the pivot"],"Moments balance: 30 × 2 = 40 × d, so d = 1.5 m. The heavier child sits closer to the pivot.","Weight × distance must be equal on both sides."],
+ ["for","A parachutist falls at a steady speed. What can you say about the forces on her?",["Her weight and the air resistance are equal","Her weight is bigger than the air resistance","The air resistance is bigger than her weight","There are no forces on her"],"Steady speed means balanced forces (no resultant force). While she is speeding up, her weight is bigger than the air resistance."],
+ ["for","An astronaut has a mass of 60 kg on Earth. What is her mass on the Moon?",["60 kg","10 kg","600 N","0 kg"],"Mass is the amount of matter, so it doesn't change. Her weight drops to about one-sixth: about 100 N instead of 600 N."],
+ ["for","A spring stretches 2 cm with a 4 N load. If it obeys Hooke's law, how far does it stretch with 10 N?",["5 cm","20 cm","8 cm","2.5 cm"],"Extension is proportional to force: 0.5 cm per newton, so 10 N gives 5 cm.","Find the stretch for 1 N first."],
+ ["for","A box is pushed with 50 N to the right while friction acts with 20 N to the left. What is the resultant force?",["30 N to the right","70 N to the right","30 N to the left","0 N"],"Opposite forces subtract: 50 − 20 = 30 N, in the direction of the bigger force."],
+
+ ["pre","A box weighing 600 N rests on a face measuring 0.5 m × 0.4 m. What pressure does it put on the floor?",["3,000 Pa","240 Pa","1,200 Pa","300 Pa"],"Area = 0.5 × 0.4 = 0.2 m². Pressure = 600 ÷ 0.2 = 3,000 Pa.","Pressure = force ÷ area."],
+ ["pre","Why do camels have wide, flat feet?",["They spread the camel's weight over a bigger area, so it sinks less into sand","They increase the pressure on the sand","They store water","They help it climb rocks"],"A bigger area means less pressure on the sand for the same weight."],
+ ["pre","A diver swims deeper underwater. What happens to the water pressure on him?",["It increases","It decreases","It stays the same","It drops to zero"],"Liquid pressure increases with depth, because there is more water above pushing down."],
+ ["pre","A sealed can of gas is heated. Why does the pressure inside rise?",["The particles move faster and hit the walls harder and more often","The particles get bigger","New particles are made","The particles stick to the walls"],"Heating gives the particles more kinetic energy, so their collisions with the walls are faster and more frequent."],
+
+ ["ene","A motor uses 500 J of electrical energy to lift a load, which gains 150 J of potential energy. What is the motor's efficiency?",["30%","70%","3.3%","150%"],"Efficiency = useful energy out ÷ energy in × 100 = 150 ÷ 500 × 100 = 30%. The other 350 J is wasted, mostly as heat and sound.","Useful energy out ÷ total energy in."],
+ ["ene","A 2 kg ball is lifted 3 m (g = 10 N/kg). How much gravitational potential energy does it gain?",["60 J","6 J","15 J","600 J"],"GPE = mass × g × height = 2 × 10 × 3 = 60 J."],
+ ["ene","A 1,000 W kettle is switched on for 2 minutes. How much energy does it transfer?",["120,000 J","2,000 J","500 J","1,200 J"],"Energy = power × time in seconds = 1,000 × 120 = 120,000 J (120 kJ).","Change the minutes to seconds first."],
+ ["ene","A ball is dropped and falls freely. Which energy change happens as it falls?",["Gravitational potential → kinetic","Kinetic → gravitational potential","Chemical → kinetic","Kinetic → sound only"],"It loses height (potential energy) and gains speed (kinetic energy). Energy is never destroyed, only transferred."],
+
+ ["ele","Two identical 6 Ω resistors are connected in parallel to a 6 V battery. What current flows from the battery?",["2 A","0.5 A","1 A","4 A"],"Each branch gets the full 6 V, so each carries 6 ÷ 6 = 1 A, and the currents add to 2 A. In series it would be 0.5 A.","In parallel, each branch gets the full voltage."],
+ ["ele","Two lamps are in series with a 12 V battery. The first lamp has 7 V across it. What is the voltage across the second lamp?",["5 V","12 V","7 V","19 V"],"In series, the voltages add up to the supply voltage: 12 − 7 = 5 V."],
+ ["ele","A lamp has 3 V across it and 0.5 A flowing through it. What is its resistance?",["6 Ω","1.5 Ω","0.17 Ω","3.5 Ω"],"R = V ÷ I = 3 ÷ 0.5 = 6 Ω.","Use R = V ÷ I."],
+ ["ele","How should an ammeter and a voltmeter be connected to test a lamp?",["Ammeter in series, voltmeter in parallel across the lamp","Ammeter in parallel, voltmeter in series","Both in series","Both in parallel"],"The ammeter must carry the same current as the lamp; the voltmeter compares the two sides of the lamp."],
+ ["ele","Three lamps are connected in series. One lamp breaks. What happens?",["All the lamps go out","Only the broken lamp goes out","The other lamps get brighter","The other lamps get dimmer"],"A series circuit has only one path, so a break stops the current everywhere. In parallel, the other branches would keep working."],
+
+ ["mag","Which metal is attracted to a magnet?",["Iron","Copper","Aluminium","Gold"],"The magnetic metals are iron, nickel and cobalt (and steel, which contains iron)."],
+ ["mag","Which change makes an electromagnet stronger?",["Adding more turns of wire to the coil","Using a plastic core instead of iron","Reducing the current","Using thinner insulation"],"More turns, more current and an iron core all make an electromagnet stronger."],
+ ["mag","The north pole of a compass needle points to geographic north. What kind of magnetic pole is there?",["A magnetic south pole","A magnetic north pole","No magnetic pole","Both poles together"],"Unlike poles attract, so the needle's north pole is pulled towards a magnetic south pole, which lies near the geographic North Pole."],
+
+ ["sou","A ship's sound pulse returns from the sea floor after 2 s. Sound travels at 1,500 m/s in seawater. How deep is the sea?",["1,500 m","3,000 m","750 m","6,000 m"],"The sound travels 1,500 × 2 = 3,000 m down and back, so the depth is half of that: 1,500 m.","The echo makes a round trip."],
+ ["sou","You see lightning and hear the thunder 3 s later. Sound travels at about 340 m/s in air. How far away was the lightning?",["About 1 km","About 100 m","About 3 km","About 340 m"],"Light arrives almost instantly. The sound covers 340 × 3 = 1,020 m, which is about 1 km."],
+ ["sou","Why can't sound travel through space?",["There are no particles to pass the vibrations on","Space is too cold","Space is too dark","Sound moves too fast in space"],"Sound needs a medium: a solid, liquid or gas. It travels fastest in solids."],
+ ["sou","A musical note gets higher in pitch. What has changed?",["Its frequency has increased","Its amplitude has increased","Its speed has decreased","Its wavelength has increased"],"Pitch depends on frequency; loudness depends on amplitude."],
+
+ ["lig","A light ray hits a flat mirror at 30° to the mirror's surface. What is the angle of reflection?",["60°","30°","90°","120°"],"Angles are measured from the normal: 90 − 30 = 60°. The angle of reflection equals the angle of incidence, 60°.","Angles are measured from the normal, not from the surface."],
+ ["lig","Light passes from air into glass. What happens to it?",["It slows down and bends towards the normal","It speeds up and bends away from the normal","It slows down and bends away from the normal","It keeps the same speed and direction"],"Light slows down in glass and bends towards the normal. When it leaves the glass it speeds up and bends away."],
+ ["lig","White light passes through a prism. Which colour is bent (refracted) the most?",["Violet","Red","Green","Yellow"],"Violet bends most and red least, giving the spectrum red, orange, yellow, green, blue, indigo, violet."],
+ ["lig","A red apple is lit by pure blue light only. What colour does it look?",["Black","Red","Blue","Purple"],"A red object reflects only red light. With no red light falling on it, it reflects nothing and looks black."],
+
+ ["hea","A metal spoon and a wooden spoon have been in the same room all day. Why does the metal one feel colder?",["Metal conducts heat away from your hand faster","The metal spoon is at a lower temperature","Wood makes its own heat","Metal lets cold flow into your hand"],"Both spoons are at room temperature. Metal is a good conductor, so it draws heat from your hand quickly. Only heat moves, never 'cold'."],
+ ["hea","Why are air conditioners usually fitted high up on a wall?",["Cool air is denser and sinks, setting up convection currents","Cool air rises","Heat cannot travel downwards","It makes them quieter"],"The cooled air sinks and warmer air rises to take its place, so the whole room is cooled by convection."],
+ ["hea","Which surface is the best absorber and emitter of heat radiation?",["Matt black","Shiny silver","Glossy white","Polished metal"],"Dull black surfaces absorb and emit radiation best. Light, shiny surfaces reflect it, which is why houses in hot countries are often painted white."],
+ ["hea","Ice at 0 °C is heated. What happens to its temperature while it is melting?",["It stays at 0 °C until all the ice has melted","It rises steadily","It falls","It jumps to 100 °C"],"The energy is used to break the forces between the particles, not to raise the temperature."],
+
+ ["spa","What causes day and night on Earth?",["The Earth spinning on its axis","The Earth orbiting the Sun","The Sun orbiting the Earth","The Moon blocking the Sun"],"One spin takes about 24 hours. One orbit of the Sun takes about 365 days: a year."],
+ ["spa","What causes the seasons?",["The tilt of the Earth's axis","The Earth's changing distance from the Sun","The Moon's orbit","Changes in the Sun's temperature"],"The tilt (about 23.5°) means each hemisphere gets more direct sunlight for part of the year. The Earth is actually closest to the Sun in January."],
+ ["spa","Why does the Moon show phases?",["We see different amounts of its sunlit half as it orbits the Earth","The Earth's shadow covers part of it","The Moon's own light changes","Clouds block part of it"],"Half of the Moon is always lit by the Sun. The Earth's shadow causes a lunar eclipse, not the phases."],
+ ["spa","Light travels at about 300,000 km/s and the Sun is about 150 million km away. How long does sunlight take to reach us?",["About 8 minutes","About 8 seconds","About 8 hours","No time at all"],"150,000,000 ÷ 300,000 = 500 s, a little over 8 minutes.","Time = distance ÷ speed."],
+ ["spa","Which type of rock forms when magma or lava cools and hardens?",["Igneous","Sedimentary","Metamorphic","Limestone"],"Sedimentary rock forms from layers of sediment pressed together. Metamorphic rock forms when rock is changed by heat and pressure."],
+
+ ["par","A drop of ink spreads faster through hot water than through cold water. Why?",["The particles move faster at a higher temperature","Hot water has more particles","Ink particles grow when they are heated","Particles in cold water don't move"],"Diffusion comes from the random movement of particles. A higher temperature means more energy and faster particles."],
+ ["par","Why can a gas be squashed (compressed) easily, but a liquid hardly at all?",["Gas particles have large spaces between them","Gas particles are smaller","Gas particles are softer","Liquid particles don't move"],"In a liquid the particles are touching, so there is almost no space to squash them into."],
+ ["par","Solid carbon dioxide (dry ice) turns straight into a gas without melting. What is this change called?",["Sublimation","Evaporation","Condensation","Melting"],"Sublimation is a change from solid straight to gas. The reverse change, gas to solid, is called deposition."],
+ ["par","How is evaporation different from boiling?",["It happens only at the surface, and at any temperature","It only happens at 100 °C","It happens all through the liquid","It makes the liquid hotter"],"Evaporation also cools the liquid left behind, which is why sweating cools you down."],
+
+ ["ato","An atom has 11 protons and a mass number of 23. It loses one electron to form an ion. What does the ion contain?",["11 protons, 12 neutrons, 10 electrons","11 protons, 12 neutrons, 12 electrons","10 protons, 12 neutrons, 11 electrons","11 protons, 23 neutrons, 10 electrons"],"Neutrons = 23 − 11 = 12. Losing one electron leaves 10, giving a +1 ion (sodium, Na⁺). The number of protons never changes in a reaction.","Neutrons = mass number − protons."],
+ ["ato","Element X has 12 protons. Which group is it in, and what ion does it form?",["Group 2; it forms X²⁺","Group 2; it forms X²⁻","Group 8; it forms no ions","Group 6; it forms X²⁻"],"Its electrons are arranged 2, 8, 2. Two outer electrons put it in Group 2, and it loses them to form X²⁺ (magnesium, Mg²⁺).","Write out the electron shells: 2, 8, …"],
+ ["ato","Carbon-12 and carbon-14 are isotopes. How are they different?",["They have different numbers of neutrons","They have different numbers of protons","They have different numbers of electrons","They are different elements"],"Isotopes are atoms of the same element (same number of protons) with different numbers of neutrons, so different mass numbers."],
+ ["ato","Chlorine has 17 electrons. What is its electron arrangement?",["2, 8, 7","2, 8, 8","2, 7, 8","8, 8, 1"],"Fill the shells 2, then 8, then the rest: 2 + 8 + 7. Seven outer electrons put it in Group 7; it gains one electron to form Cl⁻."],
+ ["ato","Going down Group 1 (lithium, sodium, potassium), what happens to the reactivity?",["It increases","It decreases","It stays the same","It increases, then decreases"],"The outer electron is further from the nucleus, so it is lost more easily. In Group 7 it is the other way round: reactivity decreases going down."],
+
+ ["mix","Which method gets pure water back from salty water?",["Distillation","Filtration","Evaporating it in an open dish","Chromatography"],"Distillation boils off the water and condenses it back to a liquid. Filtration can't remove dissolved salt, and an open dish lets the water escape."],
+ ["mix","Black ink separates into three coloured spots in paper chromatography. What does this show?",["The ink is a mixture of three dyes","The ink is a pure substance","The ink reacted with the paper","The ink contains three elements"],"A pure substance gives one spot. Several spots mean a mixture of different dyes."],
+ ["mix","Which of these is a compound?",["Water (H₂O)","Oxygen gas (O₂)","Air","Sea water"],"A compound has two or more elements chemically joined. O₂ is an element, while air and sea water are mixtures."],
+ ["mix","How would you separate a mixture of sand, salt and water?",["Filter out the sand, then evaporate the water to get the salt","Evaporate the water first, then filter","Use a magnet","Use chromatography"],"Evaporating first would leave the salt and sand stuck together. Filter first, then evaporate the salty water."],
+ ["mix","In chromatography, a dye moved 3 cm while the solvent moved 6 cm. What is the dye's Rf value?",["0.5","2","3","18"],"Rf = distance moved by the dye ÷ distance moved by the solvent = 3 ÷ 6 = 0.5. An Rf value is always less than 1.","Rf = dye distance ÷ solvent distance."],
+
+ ["rea","2.4 g of magnesium is burned in air. The white powder made weighs 4.0 g. Why did the mass go up?",["The magnesium combined with 1.6 g of oxygen from the air","Burning creates new mass","The powder absorbed water","The crucible lost mass to the powder"],"Magnesium + oxygen → magnesium oxide. The extra 1.6 g is oxygen from the air: mass is always conserved."],
+ ["rea","Which of these is a chemical change?",["Iron rusting","Ice melting","Sugar dissolving","Water boiling"],"Rusting makes a new substance, iron oxide. The others are physical changes that can be reversed."],
+ ["rea","Which word equation shows methane (natural gas) burning in plenty of air?",["methane + oxygen → carbon dioxide + water","methane + oxygen → carbon monoxide + hydrogen","methane → carbon + hydrogen","methane + water → carbon dioxide + oxygen"],"Complete combustion of a hydrocarbon fuel always gives carbon dioxide and water."],
+ ["rea","Which is the correctly balanced equation for hydrogen burning?",["2H₂ + O₂ → 2H₂O","H₂ + O₂ → H₂O","H₂ + O₂ → 2H₂O","2H₂ + 2O₂ → 2H₂O"],"Count the atoms: 4 H and 2 O on each side. Atoms are rearranged in a reaction, never created or destroyed.","Count the H and O atoms on each side."],
+ ["rea","During a reaction the test tube feels cold. What type of reaction is it?",["Endothermic: it takes in heat","Exothermic: it gives out heat","No reaction is happening","Exothermic: it takes in heat"],"Endothermic reactions take heat from the surroundings, for example citric acid with baking soda. Burning and neutralisation are exothermic."],
+
+ ["aci","Hydrochloric acid is added to marble chips (calcium carbonate). Which gas is made, and what is its test?",["Carbon dioxide: it turns limewater milky","Hydrogen: a squeaky pop with a lit splint","Oxygen: it relights a glowing splint","Chlorine: it bleaches damp litmus paper"],"Acid + carbonate → salt + water + carbon dioxide. Learn all three gas tests: hydrogen pops, oxygen relights a glowing splint, carbon dioxide turns limewater milky."],
+ ["aci","Sodium hydroxide is added drop by drop to hydrochloric acid containing universal indicator, until the alkali is in excess. What colours are seen?",["Red → green → purple","Purple → green → red","Green → red → purple","Red → purple → green"],"The acid is red, neutral (pH 7) is green and excess alkali is purple. The pH rises the whole time."],
+ ["aci","Which salt is made when hydrochloric acid reacts with sodium hydroxide?",["Sodium chloride","Sodium sulfate","Sodium nitrate","Hydrogen chloride"],"Hydrochloric acid makes chlorides, sulfuric acid makes sulfates and nitric acid makes nitrates."],
+ ["aci","A farmer's soil is too acidic. What could he add to neutralise it?",["Lime (calcium hydroxide)","Vinegar","Lemon juice","Hydrochloric acid"],"Lime is a base, so it neutralises the acid in the soil. The other choices are all acids."],
+
+ ["met","An iron nail is left in blue copper sulfate solution. What happens?",["Copper coats the nail and the blue colour fades","Nothing, because iron is less reactive than copper","The solution turns a deeper blue","Hydrogen gas bubbles off"],"Iron is more reactive than copper, so it displaces it: iron + copper sulfate → iron sulfate + copper."],
+ ["met","A small piece of sodium is dropped into water containing universal indicator. What do you see?",["It fizzes, giving off hydrogen, and the water turns purple","It sinks and nothing happens","It gives off oxygen and the water turns red","It fizzes and the water turns red"],"Sodium + water → sodium hydroxide + hydrogen. Sodium hydroxide is an alkali, so the indicator turns purple."],
+ ["met","What does iron need in order to rust?",["Both water and oxygen","Water only","Oxygen only","Heat only"],"Take away either one, with paint, oil or a zinc coating, and rusting stops."],
+ ["met","Why is gold found in the ground as the pure metal, while iron is found as an ore?",["Gold is very unreactive","Gold is very reactive","Gold is denser","Gold melts more easily"],"Unreactive metals stay as elements. Reactive metals combine with oxygen and other elements to form ores."],
+
+ ["rat","Which change makes marble chips react faster with hydrochloric acid?",["Using marble powder instead of large chips","Cooling the acid","Using more dilute acid","Using one big lump of marble"],"Powder has a much larger surface area, so there are more collisions every second."],
+ ["rat","Why does raising the temperature speed up a reaction?",["The particles move faster, so they collide more often and with more energy","The particles get bigger","More reactant is made","The products need less energy"],"More of the collisions have enough energy to react."],
+ ["rat","What does a catalyst do?",["Speeds up a reaction without being used up","Slows a reaction down and gets used up","Becomes one of the products","Increases the amount of product made"],"A catalyst gives the reaction a faster route. Enzymes are biological catalysts."],
+ ["rat","A student measures the gas made every 10 s. The graph gets less steep, then goes flat. Why?",["The reactants get used up, and the reaction stops when one runs out","The catalyst runs out","The temperature keeps rising","The gas stops being collected"],"Fewer reactant particles mean fewer collisions, so the rate falls until one reactant is used up."],
+
+ ["air","About what percentage of dry air is nitrogen?",["78%","21%","1%","50%"],"Air is about 78% nitrogen, 21% oxygen, 1% argon and 0.04% carbon dioxide."],
+ ["air","Burning fossil fuels adds which gas, the main cause of the enhanced greenhouse effect?",["Carbon dioxide","Oxygen","Nitrogen","Argon"],"Carbon dioxide traps heat in the atmosphere and adds to global warming."],
+ ["air","A car engine burns fuel with too little oxygen. Which poisonous gas can form?",["Carbon monoxide","Carbon dioxide","Oxygen","Water vapour"],"Incomplete combustion makes carbon monoxide and soot. Carbon monoxide stops the blood carrying oxygen."],
+
+ ["cel","Which pair of structures is found in plant cells but NOT in animal cells?",["Cell wall and chloroplasts","Nucleus and cell membrane","Mitochondria and cytoplasm","Cell wall and mitochondria"],"Only plant cells have a cell wall, chloroplasts and a large permanent vacuole. Both plant and animal cells have mitochondria."],
+ ["cel","In which part of a cell does aerobic respiration release energy?",["Mitochondria","Nucleus","Chloroplast","Cell wall"],"Mitochondria release energy from glucose. Chloroplasts are where photosynthesis happens."],
+ ["cel","A microscope has a ×10 eyepiece and a ×40 objective lens. What is the total magnification?",["×400","×50","×4","×30"],"Multiply the two: 10 × 40 = 400.","Multiply, don't add."],
+ ["cel","Why do root hair cells have a long, thin extension?",["To give a large surface area for absorbing water and minerals","To photosynthesise","To anchor the plant to rocks","To store starch"],"A bigger surface area speeds up absorption. Root hair cells have no chloroplasts, because they live underground."],
+
+ ["nut","A food sample turns iodine solution blue-black. What does it contain?",["Starch","Glucose","Protein","Fat"],"Iodine tests for starch. Benedict's solution tests for sugar, biuret for protein and ethanol for fat."],
+ ["nut","Amylase works best at about 37 °C. What happens if it is heated to 80 °C?",["It stops working because it is denatured","It works twice as fast","It slows down, then works normally when cooled","It turns into starch"],"Heat permanently changes the enzyme's shape, so starch no longer fits its active site. Cold only slows enzymes down."],
+ ["nut","Where are most digested food molecules absorbed into the blood?",["Small intestine","Stomach","Large intestine","Oesophagus"],"Villi give the small intestine a huge surface area. The large intestine mainly absorbs water."],
+ ["nut","What does bile do?",["Breaks fat into small droplets so lipase can digest it faster","Digests protein","Kills all the bacteria in food","Absorbs water"],"Bile is made in the liver and stored in the gall bladder. It also neutralises stomach acid."],
+ ["nut","A lack of vitamin C causes which disease?",["Scurvy","Rickets","Anaemia","Goitre"],"Rickets comes from too little vitamin D or calcium, anaemia from too little iron and goitre from too little iodine."],
+
+ ["cir","Which blood vessel carries blood from the heart to the lungs, and what kind of blood is in it?",["Pulmonary artery: deoxygenated blood","Pulmonary artery: oxygenated blood","Pulmonary vein: deoxygenated blood","Aorta: oxygenated blood"],"Arteries carry blood away from the heart. The pulmonary artery is the exception that carries deoxygenated blood, on its way to collect oxygen."],
+ ["cir","Why does a red blood cell have no nucleus?",["To leave more room for haemoglobin to carry oxygen","So it can divide faster","So it can fight bacteria","So it can make its own food"],"Its biconcave shape also gives it a large surface area for oxygen to diffuse in and out."],
+ ["cir","Which chamber of the heart has the thickest muscle wall?",["Left ventricle","Right ventricle","Left atrium","Right atrium"],"The left ventricle pumps blood all around the body, so it needs the most force."],
+ ["cir","What do the valves in the heart and veins do?",["Stop blood flowing backwards","Make blood flow faster","Add oxygen to the blood","Help the blood to clot"],"Valves keep blood moving in one direction. Platelets are what help blood to clot."],
+
+ ["bre","During a sprint, a runner's muscles run short of oxygen. What do they make?",["Lactic acid, by anaerobic respiration","Ethanol and carbon dioxide","Extra glucose","Oxygen"],"Anaerobic respiration in muscles makes lactic acid. Yeast makes ethanol and carbon dioxide instead."],
+ ["bre","Which feature does NOT help the alveoli exchange gases?",["Thick walls","A large surface area","A rich blood supply","A moist surface"],"Alveoli have very thin walls, one cell thick, so gases only have to diffuse a short distance. Thick walls would slow this down."],
+ ["bre","Compared with the air you breathe in, the air you breathe out has…",["More carbon dioxide and less oxygen","More oxygen and less carbon dioxide","The same amounts of both","No oxygen at all"],"Breathed-out air still has about 16% oxygen (instead of 21%), but about 4% carbon dioxide (instead of 0.04%)."],
+ ["bre","When you breathe in, what does your diaphragm do?",["It contracts and flattens, making the chest bigger","It relaxes and moves up","It contracts and moves up","It stays still"],"A bigger chest volume lowers the pressure inside, so air flows into the lungs."],
+
+ ["pla","A green plant is sealed in a jar and left in bright light for several hours. What happens to the gases in the jar?",["Carbon dioxide goes down and oxygen goes up","Carbon dioxide goes up and oxygen goes down","Nothing, because plants don't respire in the light","Both go up"],"In bright light, photosynthesis is faster than respiration. Plants respire all the time, day and night."],
+ ["pla","Pondweed gives off 40 bubbles a minute with a lamp 10 cm away, 22 at 20 cm, 12 at 30 cm and 6 at 40 cm. What is the best conclusion?",["More light increases the rate of photosynthesis","A closer lamp slows photosynthesis down","The lamp distance has no effect","The bubbles are carbon dioxide"],"A closer lamp gives brighter light and more oxygen bubbles. For a fair test, the water temperature must stay the same."],
+ ["pla","Which tissue carries water from the roots to the leaves?",["Xylem","Phloem","Stomata","Cuticle"],"Xylem carries water and minerals upwards. Phloem carries sugars around the plant."],
+ ["pla","Bees carry pollen from one flower to another. What is this called?",["Pollination","Fertilisation","Germination","Seed dispersal"],"Pollination is the transfer of pollen. Fertilisation comes afterwards, when the male and female sex cells join."],
+ ["pla","A leaf from a plant kept in the dark for 2 days is tested with iodine. What colour is it?",["Orange-brown, because there is no starch","Blue-black, because there is starch","Purple, because there is protein","Green, because of the chlorophyll"],"Without light there is no photosynthesis, and the plant uses up its stored starch."],
+
+ ["eco","In grass → grasshopper → frog → snake, about 10% of the energy passes to each level. If the grass has 10,000 kJ, how much reaches the frogs?",["100 kJ","1,000 kJ","10 kJ","2,500 kJ"],"10,000 kJ → 1,000 kJ (grasshoppers) → 100 kJ (frogs). The rest is lost as heat, movement and waste.","Take 10% twice."],
+ ["eco","Herons eat frogs and fish, and frogs and fish both eat insects. A disease kills most of the fish. What is most likely to happen next?",["Herons eat more frogs, so frog numbers fall","Insect numbers fall","All the herons die at once","Frogs start eating fish"],"Herons switch to eating frogs. The insects lose one of their predators, so their numbers rise."],
+ ["eco","In a food chain, what do the arrows show?",["The flow of energy, from the eaten to the eater","Which animal is bigger","Which way the animals move","The flow of energy from predator to prey"],"The arrow points to the animal doing the eating, because energy flows into it."],
+ ["eco","Which organisms break down dead plants and animals, returning nutrients to the soil?",["Decomposers, such as bacteria and fungi","Producers","Herbivores","Predators"],"Without decomposers, nutrients would stay locked up in dead material."],
+ ["eco","Which is a real adaptation of camels to desert life?",["Their hump stores fat, which can be used for energy","Their hump stores water","They have webbed feet for swimming","They hibernate through the summer"],"The hump is mostly fat, not water. Camels also have wide feet for walking on sand and long eyelashes against dust."],
+
+ ["gen","How many chromosomes are in a normal human body cell?",["46","23","92","44"],"Body cells have 23 pairs, which is 46 chromosomes. Sperm and egg cells have 23."],
+ ["gen","Which is an example of discontinuous variation?",["Blood group","Height","Body mass","Hand span"],"Discontinuous variation falls into clear groups, such as blood groups A, B, AB and O. Height varies continuously."],
+ ["gen","A spider has 8 legs and 2 body parts. Which group is it in?",["Arachnids","Insects","Crustaceans","Myriapods"],"Insects have 6 legs and 3 body parts (head, thorax and abdomen)."],
+
+ ["hel","Antibiotics can kill which type of microorganism?",["Bacteria","Viruses","All microorganisms","Viruses and fungi"],"Antibiotics don't work on viruses, such as the viruses that cause colds and flu."],
+ ["hel","How does a vaccine protect you?",["It makes your body produce antibodies and memory cells without you getting ill","It contains antibiotics","It kills every microbe in your blood","It cures the disease after you catch it"],"If the real microbe arrives later, the memory cells quickly make the right antibodies."],
+ ["hel","Which white blood cells make antibodies?",["Lymphocytes","Phagocytes","Platelets","Red blood cells"],"Phagocytes engulf (eat) microbes, while lymphocytes make antibodies."],
+
+ ["ski","A student tests whether temperature affects how fast sugar dissolves. What must she keep the same?",["The mass of sugar and the volume of water","The temperature of the water","The time it takes to dissolve","The temperature and the time"],"Temperature is the independent variable (changed) and time is the dependent variable (measured). Everything else is controlled."],
+ ["ski","A student measures a plant's height every day for 2 weeks. Which graph should she draw?",["A line graph with time on the x-axis","A bar chart with height on the x-axis","A pie chart","A line graph with height on the x-axis"],"Continuous data over time suits a line graph, with the independent variable (time) on the x-axis."],
+ ["ski","Times for a ball to roll down a ramp are 2.1 s, 2.0 s, 3.4 s and 2.1 s. What should the student do?",["Treat 3.4 s as anomalous and average the rest: about 2.1 s","Average all four: 2.4 s","Use only 3.4 s","Add them up: 9.6 s"],"3.4 s doesn't fit the pattern, so leave it out (or repeat it): (2.1 + 2.0 + 2.1) ÷ 3 ≈ 2.07 s."],
+ ["ski","A student repeats an experiment three times and gets very similar results. What does this show?",["The results are repeatable","The results are certainly accurate","The results are anomalous","The test was unfair"],"Repeatable means similar results each time. Accurate means close to the true value, and faulty equipment could give repeatable but inaccurate results."]
+];
+const DECKS = {
+ f:{n:'Formulas', c:[
+  ['Density','mass ÷ volume (g/cm³ or kg/m³)'],['Speed','distance ÷ time'],['Average speed','total distance ÷ total time'],['Acceleration','change in speed ÷ time (m/s²)'],['Weight','mass × g (g ≈ 10 N/kg on Earth)'],['Pressure','force ÷ area (N/m² = Pa)'],['Moment','force × distance from the pivot (N m)'],["Ohm's law",'V = I × R (volts = amps × ohms)'],['Electrical power','P = V × I (watts)'],['Energy from power','energy = power × time (joules = watts × seconds)'],['Gravitational potential energy','mass × g × height'],['Efficiency','useful energy out ÷ total energy in × 100%'],['Wave speed','frequency × wavelength'],['Microscope magnification','eyepiece × objective'],['Rf value','distance moved by dye ÷ distance moved by solvent'],['Number of neutrons','mass number − atomic number']]},
+ c:{n:'Chemistry facts', c:[
+  ['Test for hydrogen','A lit splint gives a squeaky pop'],['Test for oxygen','It relights a glowing splint'],['Test for carbon dioxide','It turns limewater milky'],['acid + alkali →','salt + water (neutralisation)'],['acid + metal →','salt + hydrogen'],['acid + metal carbonate →','salt + water + carbon dioxide'],['pH scale','Below 7 acid, 7 neutral, above 7 alkali. Universal indicator: red → green → purple'],['Metals form which ions?','Positive ions (they lose electrons)'],['Non-metals form which ions?','Negative ions (they gain electrons)'],['Electron shells fill as…','2, 8, 8'],['Reactivity series, most to least','K, Na, Ca, Mg, Al, Zn, Fe, Cu, Ag, Au'],['Pure water from salt water','Distillation'],['Sand from water','Filtration'],['Dyes in an ink','Chromatography'],['Rusting needs…','Water and oxygen'],['Air','78% nitrogen, 21% oxygen, 1% argon, 0.04% carbon dioxide']]},
+ b:{n:'Biology facts', c:[
+  ['Photosynthesis','carbon dioxide + water → glucose + oxygen (needs light and chlorophyll)'],['Aerobic respiration','glucose + oxygen → carbon dioxide + water (+ energy)'],['Anaerobic respiration in muscles','glucose → lactic acid'],['Anaerobic respiration in yeast','glucose → ethanol + carbon dioxide'],['Only in plant cells','Cell wall, chloroplasts, large permanent vacuole'],['Arteries vs veins','Arteries carry blood away from the heart (thick walls). Veins bring it back (valves)'],['Pulmonary artery','Carries deoxygenated blood to the lungs: the exception'],['Test for starch','Iodine turns blue-black'],['Test for sugar (glucose)',"Benedict's solution turns brick-red when heated"],['Test for protein','Biuret solution turns purple'],['Amylase, protease, lipase','starch → sugar; protein → amino acids; fat → fatty acids + glycerol'],['Xylem vs phloem','Xylem carries water up from the roots. Phloem carries sugars around the plant'],['Energy passed up a food chain','About 10% to each level'],['Human chromosomes','46 (23 pairs); sperm and egg cells have 23'],['Antibiotics kill…','Bacteria, not viruses'],['Alveoli','Large surface area, thin walls, rich blood supply']]},
+ t:{n:'Key terms: English ↔ Arabic', ar:true, c:[
+  ['density','الكثافة'],['mass','الكتلة'],['volume','الحجم'],['weight','الوزن'],['speed','السرعة'],['acceleration','التسارع'],['force','القوة'],['friction','الاحتكاك'],['pressure','الضغط'],['moment (turning effect)','عزم القوة'],['energy','الطاقة'],['power','القدرة'],['efficiency','الكفاءة'],['current','التيار الكهربائي'],['voltage','فرق الجهد'],['resistance','المقاومة'],['series / parallel','التوالي / التوازي'],['frequency','التردد'],['wavelength','الطول الموجي'],['reflection','الانعكاس'],['refraction','الانكسار'],['conduction','التوصيل الحراري'],['convection','الحمل الحراري'],['radiation','الإشعاع'],['atom','الذرة'],['element','العنصر'],['compound','المركب'],['mixture','المخلوط'],['isotope','النظير'],['ion','الأيون'],['acid','الحمض'],['alkali','القلوي'],['salt','الملح'],['neutralisation','التعادل'],['indicator','الكاشف'],['filtration','الترشيح'],['distillation','التقطير'],['catalyst','العامل الحفّاز'],['cell','الخلية'],['nucleus','النواة'],['chloroplast','البلاستيدة الخضراء'],['mitochondria','الميتوكوندريا'],['photosynthesis','البناء الضوئي'],['respiration','التنفس'],['enzyme','الإنزيم'],['artery / vein','الشريان / الوريد'],['xylem / phloem','الخشب / اللحاء'],['pollination','التلقيح'],['food chain','السلسلة الغذائية'],['decomposer','المحلِّل'],['chromosome','الكروموسوم'],['variable','المتغير'],['hypothesis','الفرضية']]}
+};
+/*END*/
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TM = {};
+T.forEach(t => { TM[t[0]] = {id:t[0], s:t[1], sym:t[2], n:t[3], ar:t[4]}; });
+const hid = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0; return 'q' + h.toString(36); };
+const QS = RAW.map(r => ({id:hid(r[1]), t:r[0], q:r[1], o:r[2], a:r[2][0], e:r[3], h:r[4] || ''}));
+const QM = {};
+QS.forEach(q => { QM[q.id] = q; });
+const PAPERS = [[], [], []];
+QS.forEach((q, i) => { PAPERS[i % 3].push(q.id); });
+const QT = 90; /* seconds per question: the exam pace, 60 minutes ÷ 40 questions */
+
+const KEY = 'jso-practice-v1';
+let st = {s:{}, w:{}, best:{}};
+try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && v.s && v.w) st = v; } catch (e) {}
+if (!st.best || typeof st.best !== 'object') st.best = {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+let ui = {view:'topics', filter:'all', quiz:null, deck:'f', cards:null, flip:false, rev:false, reset:false};
+const app = document.getElementById('app');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+const pct = (c, n) => n ? Math.round(c / n * 100) : 0;
+const fmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const nMist = () => Object.keys(st.w).filter(id => QM[id]).length;
+
+function record(id, ok) {
+  const t = QM[id].t, s = st.s[t] || [0, 0];
+  s[1]++; if (ok) s[0]++; st.s[t] = s;
+  if (ok) delete st.w[id]; else st.w[id] = 1;
+}
+
+function startQuiz(ids, mode, title, mins, key) {
+  if (!ids.length) return;
+  const ord = {};
+  ids.forEach(id => { ord[id] = shuffle(QM[id].o); });
+  ui.quiz = {mode:mode, title:title, key:key || '', ids:ids, i:0, ans:{}, ord:ord, hint:false, confirm:false, done:false, end: mode === 'exam' ? Date.now() + mins * 60000 : 0, tm:{}, qStart:Date.now(), qEnd:Date.now() + QT * 1000};
+  ui.view = 'quiz'; render(); window.scrollTo(0, 0);
+}
+
+function finishQuiz(timeUp) {
+  const z = ui.quiz; if (!z || z.done) return;
+  if (timeUp) z.timeUp = true;
+  if (z.mode === 'exam') {
+    z.ids.forEach(id => record(id, z.ans[id] === QM[id].a));
+    const sc = pct(z.ids.filter(id => z.ans[id] === QM[id].a).length, z.ids.length);
+    if (z.key) st.best[z.key] = Math.max(st.best[z.key] || 0, sc);
+    save();
+  }
+  z.done = true; ui.view = 'result'; render(); window.scrollTo(0, 0);
+}
+
+function resumeBar() {
+  const z = ui.quiz;
+  if (!z || z.done) return '';
+  return `<div class="resume"><span>In progress: <b>${esc(z.title)}</b>, question ${z.i + 1} of ${z.ids.length}</span><button class="btn pri" data-act="resume">Resume</button></div>`;
+}
+
+function vTopics() {
+  const f = ui.filter, nw = nMist();
+  const chips = [['all', 'All topics']].concat(Object.keys(SUB).map(k => [k, SUB[k][0]])).map(p => `<button class="chip ${f === p[0] ? 'on' : ''}" data-act="filter" data-k="${p[0]}">${esc(p[1])}</button>`).join('');
+  const tiles = T.filter(t => f === 'all' || t[1] === f).map(t => {
+    const n = QS.filter(q => q.t === t[0]).length, s = st.s[t[0]] || [0, 0], p = pct(s[0], s[1]);
+    return `<button class="tile ${SUB[t[1]][1]}" data-act="topic" data-k="${t[0]}"><span class="num">${n} Qs</span><span class="sym">${esc(t[2])}</span><span class="tn">${esc(t[3])}</span><span class="ar" dir="rtl" lang="ar">${esc(t[4])}</span><span class="meter"><i style="width:${p}%"></i></span><span class="acc">${s[1] ? p + '% right, ' + s[1] + ' tries' : 'Not started'}</span></button>`;
+  }).join('');
+  const label = f === 'all' ? 'Mixed 10 questions' : 'Mixed 10: ' + SUB[f][0];
+  return `${resumeBar()}<h1>Pick a topic</h1><p class="lead">${QS.length} questions in ${T.length} topics. Tap a tile to practise it. Each question has a 90-second timer, the same pace as the exam (40 questions in 60 minutes), and every answer comes with an explanation.</p><div class="chips">${chips}</div><div class="row"><button class="btn pri" data-act="mixed">${esc(label)}</button><button class="btn" data-act="mist" ${nw ? '' : 'disabled'}>Practise my mistakes (${nw})</button><button class="btn" data-act="tab" data-k="exam">Exam papers</button></div><div class="grid">${tiles}</div><p class="note">Practice questions written for Grade 7–9 olympiad preparation. They are not official Ithraa questions.</p>`;
+}
+
+function vQuiz() {
+  const z = ui.quiz; if (!z) return vTopics();
+  const id = z.ids[z.i], q = QM[id], tm = TM[q.t], sb = SUB[tm.s], ex = z.mode === 'exam';
+  const ch = z.ans[id], shown = !ex && ch != null, right = ch === q.a;
+  const opts = z.ord[id].map((o, k) => {
+    let c = '', mark = '';
+    if (shown) {
+      if (o === q.a) { c = 'ok'; mark = '<em aria-label="correct answer">✓</em>'; }
+      else if (o === ch) { c = 'bad'; mark = '<em aria-label="your answer">✗</em>'; }
+      else c = 'dim';
+    } else if (ex && o === ch) c = 'sel';
+    return `<button class="opt ${c}" data-act="pick" data-k="${k}" ${shown ? 'disabled' : ''}><b>${'ABCD'[k]}</b><span>${esc(o)}</span>${mark}</button>`;
+  }).join('');
+  const answered = Object.keys(z.ans).length;
+  const rem = z.end - Date.now();
+  const timer = ex ? `<span class="timer${rem < 300000 ? ' low' : ''}" id="timer">${fmt(rem)} left</span> · ` : '';
+  let qt = '';
+  if (!ex) {
+    if (ch == null) { const l = z.qEnd - Date.now(); qt = `<span class="timer${l < 20000 ? ' low' : ''}" id="qtimer">${fmt(l)}</span> · `; }
+    else qt = (ch === '' ? 'Out of time' : 'Answered in ' + ((z.tm && z.tm[id]) || 1) + ' s') + ' · ';
+  }
+  const top = `<div class="qtop stick"><button class="back" data-act="quit">← ${ex ? 'Exam papers' : 'Topics'}</button><span class="tag ${sb[1]}">${esc(tm.n)}</span><span class="count">${timer}${qt}Question ${z.i + 1} of ${z.ids.length}</span></div><div class="bar"><i style="width:${pct(ex ? answered : z.i + (shown ? 1 : 0), z.ids.length)}%"></i></div>`;
+  let hint = '';
+  if (q.h && !shown) hint = z.hint ? `<p class="hint"><b>Hint:</b> ${esc(q.h)}</p>` : `<button class="link" data-act="hint">Show a hint</button>`;
+  let after = '';
+  if (shown) {
+    const praise = ['Correct!', 'Spot on!', 'Nice work!', 'Exactly right!'][z.i % 4];
+    after = `<div class="fb ${right ? 'good' : 'poor'}" id="fb" aria-live="polite"><strong>${right ? praise : ch === '' ? 'Time is up for this question.' : 'Not quite.'}</strong>${right ? '' : `<p>The answer is: <b>${esc(q.a)}</b></p>`}<p>${esc(q.e)}</p></div><button class="btn pri wide" data-act="next">${z.i < z.ids.length - 1 ? 'Next question' : 'See my score'}</button>`;
+  }
+  if (ex) {
+    const left = z.ids.length - answered;
+    const grid = z.ids.map((qid, k) => `<button class="${z.ans[qid] != null ? 'done' : ''} ${k === z.i ? 'cur' : ''}" data-act="go" data-k="${k}" aria-label="Question ${k + 1}">${k + 1}</button>`).join('');
+    const conf = z.confirm ? `<div class="confirm"><p>${left ? 'You have ' + left + ' unanswered question' + (left > 1 ? 's' : '') + '.' : 'All questions are answered.'} Finish and see your score?</p><div class="row"><button class="btn pri" data-act="finishyes">Finish now</button><button class="btn" data-act="finishno">Keep going</button></div></div>` : '';
+    after = `<div class="nav"><button class="btn" data-act="prev" ${z.i ? '' : 'disabled'}>← Previous</button><button class="btn pri" data-act="next" ${z.i < z.ids.length - 1 ? '' : 'disabled'}>Next →</button><button class="btn fin" data-act="finish">Finish exam</button></div>${conf}<p class="small">${answered} of ${z.ids.length} answered. Tap a number to jump to that question.</p><div class="numgrid">${grid}</div>`;
+  }
+  return `<div class="qwrap">${top}<div class="qcard"><p class="qtext">${esc(q.q)}</p></div>${hint}<div class="opts">${opts}</div>${after}</div>`;
+}
+
+function vResult() {
+  const z = ui.quiz; if (!z) return vTopics();
+  const tot = z.ids.length, ok = z.ids.filter(id => z.ans[id] === QM[id].a).length, p = pct(ok, tot);
+  const miss = z.ids.filter(id => z.ans[id] !== QM[id].a);
+  const msg = p >= 85 ? 'Excellent work.' : p >= 60 ? 'Good effort. Read the explanations for the ones you missed.' : 'Keep going: read each explanation below, then try the misses again.';
+  const by = {};
+  z.ids.forEach(id => { const s = TM[QM[id].t].s; by[s] = by[s] || [0, 0]; by[s][1]++; if (z.ans[id] === QM[id].a) by[s][0]++; });
+  const bars = Object.keys(SUB).filter(k => by[k]).map(k => `<div class="r"><span>${esc(SUB[k][0])}</span><span class="track"><i class="${SUB[k][1]}" style="width:${pct(by[k][0], by[k][1])}%"></i></span><span class="v">${by[k][0]} / ${by[k][1]}</span></div>`).join('');
+  const list = miss.map(id => {
+    const q = QM[id], a = z.ans[id];
+    return `<li><span class="tag ${SUB[TM[q.t].s][1]}">${esc(TM[q.t].n)}</span><p class="mq">${esc(q.q)}</p><p>Your answer: <span class="bad-t">${a == null ? 'not answered' : a === '' ? 'ran out of time' : esc(a)}</span></p><p>Correct answer: <b class="ok-t">${esc(q.a)}</b></p><p class="ex">${esc(q.e)}</p></li>`;
+  }).join('');
+  const again = miss.length ? `<button class="btn pri" data-act="retry">Try the ${miss.length} I missed again</button>` : '';
+  const more = z.mode === 'exam' ? '<button class="btn" data-act="tab" data-k="exam">Exam papers</button>' : '';
+  let pace = '';
+  if (z.mode !== 'exam' && z.tm) {
+    const ts = z.ids.map(id => z.tm[id]).filter(x => x != null);
+    const outs = z.ids.filter(id => z.ans[id] === '').length;
+    if (ts.length) pace = `<p class="lead">Average time: <b>${Math.round(ts.reduce((s, x) => s + x, 0) / ts.length)} seconds</b> per question. Exam pace is ${QT} seconds.${outs ? ' Ran out of time on ' + outs + '.' : ''}</p>`;
+  }
+  const up = z.timeUp ? '<div class="fb poor"><strong>Time is up.</strong><p>The timer reached 0:00, so the paper was marked automatically. Unanswered questions count as wrong.</p></div>' : '';
+  return `<div class="qwrap">${up}<p class="small">${esc(z.title)}</p><div class="score">${ok}<span> / ${tot}</span></div><p class="lead">${p}% correct. ${msg}</p>${pace}<div class="subbars">${bars}</div><div class="row">${again}<button class="btn" data-act="tab" data-k="topics">Back to topics</button>${more}</div>${miss.length ? `<h2>Questions to review</h2><ol class="miss">${list}</ol>` : '<p class="lead">No mistakes this time.</p>'}</div>`;
+}
+
+function vExam() {
+  const papers = [1, 2, 3].map(n => {
+    const b = st.best['p' + n];
+    return `<button class="big" data-act="exam" data-k="p${n}"><span class="bn">${n}</span><span><b>Exam paper ${n}</b><br>40 questions · 60 minutes${b != null ? '<br>Best score: ' + b + '%' : ''}</span></button>`;
+  }).join('');
+  const rb = st.best.r20;
+  return `${resumeBar()}<h1>Exam papers</h1><p class="lead">Each paper has 40 questions mixing every topic, with a 60-minute countdown: that is 90 seconds per question. At 0:00 the paper ends and is marked automatically. Answers are shown only at the end, as in the real exam. Skip hard questions and come back to them with the number grid.</p><div class="pick">${papers}<button class="big alt" data-act="exam" data-k="r20"><span class="bn">20</span><span><b>Quick random test</b><br>20 questions · 30 minutes${rb != null ? '<br>Best score: ' + rb + '%' : ''}</span></button></div><p class="note">The three papers use different questions, so together they cover all ${QS.length}.</p>`;
+}
+
+function deckStart(k) {
+  ui.deck = k; ui.flip = false;
+  ui.cards = {left: shuffle(DECKS[k].c.map((x, i) => i)), known:0};
+}
+
+function vCards() {
+  if (!ui.cards || !DECKS[ui.deck]) deckStart(ui.deck in DECKS ? ui.deck : 'f');
+  const d = DECKS[ui.deck], cs = ui.cards;
+  const chips = Object.keys(DECKS).map(k => `<button class="chip ${ui.deck === k ? 'on' : ''}" data-act="deck" data-k="${k}">${esc(DECKS[k].n)}</button>`).join('');
+  const dir = d.ar ? `<button class="chip ${ui.rev ? 'on' : ''}" data-act="dir">Arabic first</button>` : '';
+  let body;
+  if (!cs.left.length) {
+    body = `<div class="card"><span class="face">Deck finished: ${cs.known} cards known.</span></div><div class="row cardbtns"><button class="btn pri" data-act="restart">Shuffle and start again</button></div>`;
+  } else {
+    const c = d.c[cs.left[0]];
+    let front = c[0], back = c[1], fAr = false, bAr = !!d.ar;
+    if (d.ar && ui.rev) { front = c[1]; back = c[0]; fAr = true; bAr = false; }
+    const txt = ui.flip ? back : front, isAr = ui.flip ? bAr : fAr;
+    body = `<button class="card ${ui.flip ? 'flip' : ''}" data-act="flip"><span class="side">${ui.flip ? 'Answer' : 'Tap the card to see the answer'}</span><span class="face ${isAr ? 'ar' : ''}" dir="auto">${esc(txt)}</span>${ui.flip ? `<span class="side" dir="auto">${esc(front)}</span>` : ''}</button><div class="row cardbtns"><button class="btn" data-act="again">Again later</button><button class="btn pri" data-act="got">I knew it ✓</button></div>`;
+  }
+  return `<h1>Flashcards</h1><p class="lead">Quick-fire review of the facts that come up again and again. ${cs.left.length} left, ${cs.known} known.</p><div class="chips">${chips}${dir}</div>${body}`;
+}
+
+function vProg() {
+  let c = 0, n = 0;
+  Object.keys(st.s).forEach(k => { if (TM[k]) { c += st.s[k][0]; n += st.s[k][1]; } });
+  const by = {};
+  T.forEach(t => { const s = st.s[t[0]]; if (!s) return; by[t[1]] = by[t[1]] || [0, 0]; by[t[1]][0] += s[0]; by[t[1]][1] += s[1]; });
+  const bars = Object.keys(SUB).map(k => { const s = by[k] || [0, 0]; return `<div class="r"><span>${esc(SUB[k][0])}</span><span class="track"><i class="${SUB[k][1]}" style="width:${pct(s[0], s[1])}%"></i></span><span class="v">${s[1] ? pct(s[0], s[1]) + '%' : 'none yet'}</span></div>`; }).join('');
+  const weak = T.filter(t => st.s[t[0]] && st.s[t[0]][1] >= 2).map(t => ({t:t, p:pct(st.s[t[0]][0], st.s[t[0]][1])})).sort((a, b) => a.p - b.p).slice(0, 6);
+  const wl = weak.length ? weak.map(w => `<li><span><b>${esc(w.t[3])}</b> · ${w.p}%</span><button class="btn" data-act="topic" data-k="${w.t[0]}">Practise</button></li>`).join('') : '<li>Answer a few questions in each topic and the weakest topics will show here.</li>';
+  const nw = nMist(), untried = T.filter(t => !st.s[t[0]]).length;
+  const reset = ui.reset ? '<span class="row" style="margin:0">Reset all progress? <button class="btn" data-act="resetyes">Yes, reset</button><button class="btn" data-act="resetno">Cancel</button></span>' : '<button class="btn" data-act="reset">Reset progress</button>';
+  return `<h1>Progress</h1><div class="stats"><div><span class="bn">${n}</span><span>answers</span></div><div><span class="bn">${pct(c, n)}%</span><span>correct</span></div><div><span class="bn">${nw}</span><span>mistakes to review</span></div><div><span class="bn">${untried}</span><span>topics not started</span></div></div><h2>By subject</h2><div class="subbars">${bars}</div><h2>Weakest topics</h2><ul class="weak">${wl}</ul><div class="row" style="margin-top:18px"><button class="btn pri" data-act="mist" ${nw ? '' : 'disabled'}>Practise my mistakes (${nw})</button>${reset}</div><p class="note">Progress is saved in this browser on this device only.</p>`;
+}
+
+function render() {
+  const v = ui.view;
+  app.innerHTML = v === 'quiz' ? vQuiz() : v === 'result' ? vResult() : v === 'exam' ? vExam() : v === 'cards' ? vCards() : v === 'prog' ? vProg() : vTopics();
+  const active = (v === 'quiz' || v === 'result') ? (ui.quiz && ui.quiz.mode === 'exam' ? 'exam' : 'topics') : v;
+  document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('on', b.dataset.k === active); });
+  saveQuiz();
+}
+
+/* Keeps an unfinished quiz or exam (with its end time) so a reloaded page picks up where it left off. */
+const QKEY = 'jso-quiz-v1';
+function saveQuiz() {
+  try {
+    if (ui.quiz && !ui.quiz.done) localStorage.setItem(QKEY, JSON.stringify(ui.quiz));
+    else localStorage.removeItem(QKEY);
+  } catch (e) {}
+}
+
+const act = {
+  tab: d => { ui.view = d.k; ui.reset = false; render(); window.scrollTo(0, 0); },
+  filter: d => { ui.filter = d.k; render(); },
+  topic: d => startQuiz(shuffle(QS.filter(q => q.t === d.k).map(q => q.id)), 'practice', TM[d.k].n),
+  mixed: () => { const pool = QS.filter(q => ui.filter === 'all' || TM[q.t].s === ui.filter); startQuiz(shuffle(pool).slice(0, 10).map(q => q.id), 'practice', ui.filter === 'all' ? 'Mixed 10' : 'Mixed 10: ' + SUB[ui.filter][0]); },
+  mist: () => startQuiz(shuffle(Object.keys(st.w).filter(id => QM[id])), 'practice', 'My mistakes'),
+  resume: () => {
+    const z = ui.quiz;
+    if (z && z.mode !== 'exam' && z.ans[z.ids[z.i]] == null) { z.qStart = Date.now(); z.qEnd = z.qStart + QT * 1000; }
+    ui.view = 'quiz'; render(); window.scrollTo(0, 0);
+  },
+  pick: d => {
+    const z = ui.quiz; if (!z || z.done) return;
+    const id = z.ids[z.i], o = z.ord[id][+d.k];
+    if (o == null) return;
+    if (z.mode === 'exam') { z.ans[id] = o; z.confirm = false; render(); return; }
+    if (z.ans[id] != null) return;
+    z.ans[id] = o;
+    z.tm = z.tm || {};
+    z.tm[id] = Math.min(QT, Math.max(1, Math.round((Date.now() - (z.qStart || Date.now())) / 1000)));
+    record(id, o === QM[id].a); save(); render();
+    const fb = document.getElementById('fb'); if (fb && fb.scrollIntoView) fb.scrollIntoView({block:'nearest'});
+  },
+  hint: () => { ui.quiz.hint = true; render(); },
+  next: () => {
+    const z = ui.quiz; if (!z || z.done) return;
+    if (z.mode !== 'exam' && z.ans[z.ids[z.i]] == null) return;
+    if (z.i < z.ids.length - 1) { z.i++; z.hint = false; z.qStart = Date.now(); z.qEnd = z.qStart + QT * 1000; render(); window.scrollTo(0, 0); }
+    else if (z.mode !== 'exam') finishQuiz();
+  },
+  prev: () => { const z = ui.quiz; if (z && z.i > 0) { z.i--; render(); window.scrollTo(0, 0); } },
+  go: d => { ui.quiz.i = +d.k; render(); window.scrollTo(0, 0); },
+  finish: () => { ui.quiz.confirm = true; render(); },
+  finishyes: () => finishQuiz(),
+  finishno: () => { ui.quiz.confirm = false; render(); },
+  quit: () => { ui.view = ui.quiz && ui.quiz.mode === 'exam' ? 'exam' : 'topics'; render(); window.scrollTo(0, 0); },
+  retry: () => { const z = ui.quiz; startQuiz(shuffle(z.ids.filter(id => z.ans[id] !== QM[id].a)), 'practice', 'Retry: ' + z.title); },
+  exam: d => {
+    if (d.k === 'r20') startQuiz(shuffle(QS).slice(0, 20).map(q => q.id), 'exam', 'Quick random test', 30, 'r20');
+    else { const n = +d.k.slice(1); startQuiz(PAPERS[n - 1].slice(), 'exam', 'Exam paper ' + n, 60, d.k); }
+  },
+  deck: d => { deckStart(d.k); render(); },
+  dir: () => { ui.rev = !ui.rev; ui.flip = false; render(); },
+  flip: () => { ui.flip = !ui.flip; render(); },
+  again: () => { const l = ui.cards.left; l.push(l.shift()); ui.flip = false; render(); },
+  got: () => { ui.cards.left.shift(); ui.cards.known++; ui.flip = false; render(); },
+  restart: () => { deckStart(ui.deck); render(); },
+  reset: () => { ui.reset = true; render(); },
+  resetyes: () => { st = {s:{}, w:{}, best:{}}; save(); ui.reset = false; render(); },
+  resetno: () => { ui.reset = false; render(); }
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const f = act[b.dataset.act];
+  if (f) f(b.dataset);
+});
+document.addEventListener('keydown', e => {
+  if (ui.view !== 'quiz' || !ui.quiz) return;
+  const k = '1234'.indexOf(e.key);
+  if (k >= 0) { act.pick({k:String(k)}); return; }
+  if ((e.key === 'Enter' || e.key === 'ArrowRight') && !(e.target.closest && e.target.closest('button'))) act.next();
+});
+const ticker = setInterval(() => {
+  const z = ui.quiz;
+  if (!z || z.done) return;
+  if (z.mode === 'exam') {
+    const left = z.end - Date.now();
+    if (left <= 0) { finishQuiz(true); return; }
+    const el = document.getElementById('timer');
+    if (el) { el.textContent = fmt(left) + ' left'; el.classList.toggle('low', left < 300000); }
+    return;
+  }
+  if (ui.view !== 'quiz') return;
+  const id = z.ids[z.i];
+  if (z.ans[id] != null) return;
+  const left = z.qEnd - Date.now();
+  if (left <= 0) {
+    z.ans[id] = ''; z.tm = z.tm || {}; z.tm[id] = QT;
+    record(id, false); save(); render();
+    const fb = document.getElementById('fb'); if (fb && fb.scrollIntoView) fb.scrollIntoView({block:'nearest'});
+    return;
+  }
+  const el = document.getElementById('qtimer');
+  if (el) { el.textContent = fmt(left); el.classList.toggle('low', left < 20000); }
+}, 500);
+
+try {
+  const zq = JSON.parse(localStorage.getItem(QKEY) || 'null');
+  if (zq && !zq.done && Array.isArray(zq.ids) && zq.ids.length && zq.ids.every(id => QM[id])) {
+    if (!zq.tm) zq.tm = {};
+    if (zq.mode !== 'exam' && zq.ans[zq.ids[zq.i]] == null) { zq.qStart = Date.now(); zq.qEnd = zq.qStart + QT * 1000; }
+    ui.quiz = zq; ui.view = 'quiz';
+  }
+} catch (e) {}
+
+window.claude?.hot?.snapshot?.(() => ({ui: ui}));
+const start = d => { if (d && d.ui) ui = Object.assign(ui, d.ui); render(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
