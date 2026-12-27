@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science 7 exam practice</title>
+<meta name="claude:search" content="Practice exam questions for Year 7 science. Pick one lesson, a whole subject (Biology, Chemistry or Physics) or a random mix, then answer multiple-choice and written questions, with the answer after each question or as a mock exam marked at the end. A white page with an ink header, green, orange and blue lesson rows and large question cards. Also a revision quiz, test paper or study quiz.">
+<meta name="description" content="Year 7 science exam practice: Biology, Chemistry and Physics questions by lesson, by subject or as a random mix.">
+<meta name="theme-color" content="#12161d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, clear and encouraging for a 12-year-old revising for a school exam
+   IDEA the contents page of the book: three colour-coded chapters, each lesson a row with its number in a disc and its page range
+   PICTURE lesson rows whose meters fill as questions are answered correctly; a question is one big card; written answers are marked against a tick-list mark scheme
+   COLOUR white (night: ink) ground; leaf-green biology, burnt-orange chemistry, cobalt physics; green and red only for right and wrong
+   TYPE Lexend 700 for titles and lesson numbers, Lexend 400 for text, Noto Sans Arabic for the Arabic lesson names
+   LAYOUT ink header with a three-colour stripe; settings, then mixes, then lessons in up to three columns; questions in one centred column */
+:root{color-scheme:light;--bg:#fff;--ink:#12161d;--mute:#566070;--line:#dde2ea;--soft:#f2f4f8;--hd:#12161d;--acc:#1d4ed8;--ok:#0f8a4c;--bad:#c62828;--bio:#15803d;--che:#c2410c;--phy:#1d4ed8;--font:Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;--font-ar:"Noto Sans Arabic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1218;--ink:#eef1f6;--mute:#a3adbb;--line:#2a313d;--soft:#171c25;--hd:#1a202b;--acc:#8fb0ff;--ok:#3fcf86;--bad:#ff7b7b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1218;--ink:#eef1f6;--mute:#a3adbb;--line:#2a313d;--soft:#171c25;--hd:#1a202b;--acc:#8fb0ff;--ok:#3fcf86;--bad:#ff7b7b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--font);overflow-x:hidden;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.ar{font-family:var(--font-ar)}
+.bio{--c:var(--bio)}.che{--c:var(--che)}.phy{--c:var(--phy)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--hd);color:#fff;padding:14px max(4vw,16px) 0}
+.hd{max-width:1180px;margin:0 auto}
+.brand{font-weight:700;font-size:20px;line-height:1.2}
+.brand small{display:block;font-weight:400;font-size:13px;color:#b8c0cc;margin-top:2px}
+.stripe{display:flex;height:6px;margin:14px calc(-1 * max(4vw,16px)) 0}
+.stripe i{flex:1}
+</style>
+<header>
+  <div class="hd">
+    <div class="brand">Science 7 exam practice<small>Biology, Chemistry and Physics: questions on your Student Book lessons</small></div>
+  </div>
+  <div class="stripe" aria-hidden="true"><i style="background:var(--bio)"></i><i style="background:var(--che)"></i><i style="background:var(--phy)"></i></div>
+</header>
+<style>
+main{max-width:1180px;margin:0 auto;padding:24px max(4vw,16px) 56px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:28px 0 10px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.small{font-size:14px;color:var(--mute);margin:6px 0}
+.note{font-size:14px;color:var(--mute);margin-top:28px;max-width:70ch}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 28px}
+.set h3{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 18px}
+.btn{border:2px solid var(--line);background:var(--soft);border-radius:14px;padding:11px 18px;min-height:50px;font-weight:600;font-size:16px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled,.mix:disabled,.lesson:disabled{opacity:.45;cursor:default}
+.link{background:none;border:0;color:var(--acc);text-decoration:underline;padding:8px 0;min-height:44px;font-size:16px;text-align:left}
+.resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:16px;padding:10px 10px 10px 16px;margin-bottom:18px}
+.mixes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.mix{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:4px;text-align:left;border:0;border-radius:16px;padding:16px 18px;min-height:108px;color:#fff;background:var(--c);transition:transform .12s}
+.mix.all{background:var(--ink);color:var(--bg)}
+.mix b{font-size:24px;line-height:1.1}
+.mix span{font-size:14px;opacity:.92}
+.mix:active,.lesson:active{transform:scale(.98)}
+.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px 18px;align-items:start}
+.chapter{display:grid;gap:8px}
+.chapter h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;padding:10px 14px;border-radius:12px;background:var(--c);color:#fff;font-size:18px;line-height:1.3}
+.chapter h3 small{font-weight:400;font-size:13px;opacity:.92}
+.lesson{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;transition:transform .12s,border-color .12s}
+.lesson:hover:not(:disabled){border-color:var(--c)}
+.disc{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.lt{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.lt b{font-size:16px;font-weight:600;line-height:1.25}
+.lt .ar{font-size:14px;color:var(--mute);line-height:1.5}
+.lm{font-size:13px;color:var(--mute)}
+.meter{display:block;width:100%;height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;background:var(--c)}
+.go{flex:none;align-self:center;font-size:26px;line-height:1;color:var(--mute)}
+</style>
+<main id="app"><p class="lead">Loading the questions…</p></main>
+<style>
+.qwrap{max-width:780px;margin:0 auto}
+.qtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.back{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:8px 14px;font-size:15px}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.count{margin-left:auto;color:var(--mute);font-size:15px;white-space:nowrap}
+.qtop.stick{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:-10px 0 10px;border-bottom:2px solid var(--line)}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.qcard{background:var(--soft);border-radius:18px;padding:clamp(18px,3vw,28px);margin-bottom:12px}
+.qmeta{font-size:14px;color:var(--mute);margin:0 0 6px}
+.qtext{font-size:clamp(19px,2.6vw,24px);line-height:1.4;font-weight:500;margin:0}
+.blank{display:inline-block;width:4.5em;border-bottom:2px solid currentColor;margin:0 .15em}
+.fig{background:#fff;border-radius:12px;padding:8px;margin:14px auto 0;max-width:380px}
+.fig svg{display:block;width:100%;height:auto;font-family:inherit}
+.opts{display:grid;gap:10px;margin:14px 0 16px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:13px 16px;min-height:60px;font-size:18px;line-height:1.35}
+.opt b{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--soft);font-size:15px}
+.opt span{flex:1}
+.opt em{font-style:normal;font-weight:700;font-size:20px}
+.opt:disabled{cursor:default;color:inherit}
+.opt.sel{border-color:var(--acc);background:rgba(29,78,216,.12)}
+.opt.sel b{background:var(--acc);color:#fff}
+.opt.ok{border-color:var(--ok);background:rgba(15,138,76,.12)}
+.opt.ok em{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:rgba(198,40,40,.10)}
+.opt.bad em{color:var(--bad)}
+.opt.dim{opacity:.55}
+.ansrow{display:flex;align-items:center;gap:10px;margin:14px 0 12px}
+.inp{width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:13px 16px;font-size:18px;min-height:56px}
+.inp:focus{border-color:var(--acc)}
+.inp:disabled,.inp[readonly]{background:var(--soft);opacity:1}
+.area{display:block;margin:14px 0 12px;resize:vertical;line-height:1.45}
+.unit{flex:none;font-weight:600;font-size:18px}
+.fb{border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:4px 0 14px}
+.fb.good{border-color:var(--ok)}.fb.poor{border-color:var(--bad)}
+.fb strong,.scheme strong{display:block;font-size:19px}
+.fb p{margin:6px 0 0}
+.scheme{border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin:4px 0 14px}
+.scheme .small{margin:2px 0 8px}
+.pt{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.pt input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--ok)}
+.got{font-weight:700;margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.wide{width:100%}
+.nav{display:flex;flex-wrap:wrap;gap:10px}
+.fin{margin-left:auto}
+.confirm{border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin:14px 0}
+.confirm p{margin:0 0 8px}
+.confirm .row{margin-bottom:0}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin:8px 0 18px}
+.numgrid button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:15px}
+.numgrid .done{background:var(--soft);font-weight:700}
+.numgrid .cur{border-color:var(--ink)}
+.score{font-size:clamp(64px,12vw,96px);font-weight:700;line-height:1;letter-spacing:-.03em;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.score span{font-size:.3em;color:var(--mute);font-weight:600;letter-spacing:0}
+.subbars{max-width:680px;margin-bottom:14px}
+.subbars .r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.6em;align-items:center;gap:10px;margin:8px 0;font-size:15px;line-height:1.3}
+.track{display:block;height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--c)}
+.v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.miss{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.miss li{border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.miss p{margin:6px 0}
+.miss .scheme{margin:10px 0 0}
+.mq{font-weight:600;font-size:18px}
+.qm{font-size:14px;color:var(--mute);margin-left:8px}
+.ex,.mute{color:var(--mute)}
+.mine{white-space:pre-wrap}
+.ok-t{color:var(--ok)}.bad-t{color:var(--bad)}
+@media (max-width:600px){
+.opt{font-size:17px;padding:12px 14px}
+.fin{margin-left:0}
+.count{margin-left:0}
+.subbars .r{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 5.6em}
+.mix{min-height:96px;padding:14px}
+.mix b{font-size:21px}
+}
+</style>
+<script>
+/* The three question files below call these functions to add questions to the bank. */
+var BANK = [], _topic = "";
+function topic(id) { _topic = id; }
+function mc(q, o, e, x) { BANK.push(Object.assign({t:_topic, k:"mc", q:q, o:o, e:e || ""}, x || {})); }
+function fill(q, a, e, x) { BANK.push(Object.assign({t:_topic, k:"fill", q:q, a:a, e:e || ""}, x || {})); }
+function num(q, n, u, e, x) { BANK.push(Object.assign({t:_topic, k:"num", q:q, n:n, u:u || "", e:e || ""}, x || {})); }
+function sa(q, m, pts, e, x) { BANK.push(Object.assign({t:_topic, k:"sa", q:q, m:m, pts:pts, e:e || ""}, x || {})); }
+</script>
+<script src="questions-biology.js"></script>
+<script src="questions-chemistry.js"></script>
+<script src="questions-physics.js"></script>
+<script>
+{
+/*DATA*/
+const SUB = {B:['Biology','bio','22–31'], C:['Chemistry','che','92–101'], P:['Physics','phy','152–161']};
+/* Each lesson: [id, subject, lesson number, name, Arabic name, Student Book pages] */
+const T = [
+ ['b1','B','1.1','Observing cells','ملاحظة الخلايا','22–23'],
+ ['b2','B','1.2','Plant and animal cells','الخلايا النباتية والحيوانية','24–25'],
+ ['b3','B','1.3','Specialized cells','الخلايا المتخصصة','26–27'],
+ ['b4','B','1.4','Diffusion in cells','الانتشار في الخلايا','28–29'],
+ ['b5','B','1.5','Unicellular organisms','الكائنات وحيدة الخلية','30–31'],
+ ['c2','C','1.2','States of matter','حالات المادة','92–93'],
+ ['c3','C','1.3','Density','الكثافة','94–95'],
+ ['c4','C','1.4','Melting and freezing','الانصهار والتجمد','96–97'],
+ ['c5','C','1.5','Boiling','الغليان','98–99'],
+ ['c6','C','1.6','More changes of state','تغيرات أخرى في الحالة','100–101'],
+ ['p1','P','1.1','Introduction to forces','مقدمة في القوى','152–153'],
+ ['p2','P','1.2','Squashing and stretching','الانضغاط والاستطالة','154–155'],
+ ['p3','P','1.3','Drag forces and friction','قوى المقاومة والاحتكاك','156–157'],
+ ['p4','P','1.4','Forces at a distance','القوى عن بُعد','158–159'],
+ ['p5','P','1.5','Balanced and unbalanced','القوى المتزنة وغير المتزنة','160–161']
+];
+/*END*/
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich = s => esc(s).replace(/_{4,}/g, '<span class="blank"></span>');
+const r1 = x => Math.round(x * 10) / 10;
+
+/* Diagrams for questions that have fig:[type, ...]. Drawn dark on a white panel in both themes. */
+const FIG = {
+  particles(state) {
+    const P = {
+      solid: [[71,112],[97,112],[123,112],[149,112],[71,86],[97,86],[123,86],[149,86],[71,60],[97,60],[123,60],[149,60]],
+      liquid: [[18,112],[44,112],[70,112],[96,112],[122,112],[148,112],[174,112],[200,112],[31,89.5],[57,89.5],[161,89.5],[44,67]],
+      gas: [[40,36],[122,24],[186,60],[76,98],[160,108]]
+    }[state] || [];
+    return `<svg viewBox="0 0 220 130" role="img" aria-label="Particle diagram: circles inside a box"><rect x="1.5" y="1.5" width="217" height="127" rx="6" fill="#fff" stroke="#12161d" stroke-width="2"/>${P.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="12.5" fill="#9ccc65" stroke="#33691e" stroke-width="1.5"/>`).join('')}</svg>`;
+  },
+  graph(P, S) {
+    const L = 46, T0 = 12, pw = 264, ph = 172, X = t => r1(L + t / 10 * pw), Y = v => r1(T0 + ph - v / 110 * ph);
+    let g = '';
+    for (let v = 0; v <= 110; v += 10) g += `<line x1="${L}" y1="${Y(v)}" x2="${L + pw}" y2="${Y(v)}" stroke="#d5dbe5"/>` + (v % 20 === 0 ? `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>` : '');
+    for (let t = 0; t <= 10; t++) g += `<line x1="${X(t)}" y1="${T0}" x2="${X(t)}" y2="${T0 + ph}" stroke="#d5dbe5"/><text x="${X(t)}" y="${T0 + ph + 15}" text-anchor="middle">${t}</text>`;
+    const pts = [];
+    for (let t = 0; t <= 10; t++) pts.push([X(t), Y(t >= 5 ? P : S + (P - S) * (1 - Math.pow(1 - t / 5, 2)))]);
+    const line = pts.map(p => p[0] + ',' + p[1]).join(' ');
+    const marks = pts.map(p => `<path d="M${p[0] - 3.5},${p[1] - 3.5}l7,7m0,-7l-7,7" stroke="#c62828" stroke-width="1.8" fill="none"/>`).join('');
+    return `<svg viewBox="0 0 320 230" role="img" aria-label="Graph of temperature against time for a liquid being heated" font-size="11" fill="#12161d">${g}<path d="M${L},${T0}V${T0 + ph}H${L + pw}" fill="none" stroke="#12161d" stroke-width="1.8"/><polyline points="${line}" fill="none" stroke="#c62828" stroke-width="2"/>${marks}<text x="${L + pw / 2}" y="224" text-anchor="middle" font-size="12">Time in minutes</text><text transform="translate(13,${T0 + ph / 2}) rotate(-90)" text-anchor="middle" font-size="12">Temperature in °C</text></svg>`;
+  },
+  forces(arrows, obj) {
+    const vert = arrows.some(a => a[0] === 'u' || a[0] === 'd');
+    const W = 320, H = vert ? 220 : 124, cx = 160, cy = H / 2, bw = 74, bh = 38;
+    const max = Math.max.apply(null, arrows.map(a => a[1])), col = {b:'#1d4ed8', r:'#c62828'};
+    let s = '';
+    arrows.forEach(a => {
+      const len = 24 + 58 * a[1] / max, c = col[a[3]] || '#12161d', d = a[0];
+      const dx = d === 'r' ? 1 : d === 'l' ? -1 : 0, dy = d === 'd' ? 1 : d === 'u' ? -1 : 0;
+      const x1 = cx + dx * bw / 2, y1 = cy + dy * bh / 2, x2 = x1 + dx * len, y2 = y1 + dy * len, hx = x2 - dx * 10, hy = y2 - dy * 10;
+      const head = dx ? `${x2},${y2} ${hx},${y2 - 6} ${hx},${y2 + 6}` : `${x2},${y2} ${x2 - 6},${hy} ${x2 + 6},${hy}`;
+      const tx = dx > 0 ? W - 6 : dx < 0 ? 6 : cx + 14, ty = dx ? cy - bh / 2 - 12 : dy < 0 ? y2 + 14 : y2 - 4;
+      s += `<line x1="${x1}" y1="${y1}" x2="${hx}" y2="${hy}" stroke="${c}" stroke-width="4"/><polygon points="${head}" fill="${c}"/><text x="${tx}" y="${ty}" text-anchor="${dx > 0 ? 'end' : 'start'}" fill="${c}" font-weight="600">${esc(a[2])}</text>`;
+    });
+    const x0 = cx - bw / 2, y0 = cy - bh / 2;
+    const body = obj === 'car'
+      ? `<rect x="${x0}" y="${y0}" width="${bw}" height="${bh - 8}" rx="9" fill="#e8ecf3" stroke="#12161d" stroke-width="2"/><circle cx="${cx - 20}" cy="${cy + bh / 2 - 7}" r="7.5" fill="#12161d"/><circle cx="${cx + 20}" cy="${cy + bh / 2 - 7}" r="7.5" fill="#12161d"/><text x="${cx}" y="${cy}" text-anchor="middle">car</text>`
+      : `<rect x="${x0}" y="${y0}" width="${bw}" height="${bh}" rx="4" fill="#e8ecf3" stroke="#12161d" stroke-width="2"/><text x="${cx}" y="${cy + 4}" text-anchor="middle">box</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Force diagram with labelled arrows" font-size="12.5" fill="#12161d">${s}${body}</svg>`;
+  },
+  cell(kind, part) {
+    const mark = a => a ? `<line x1="${a[2]}" y1="${a[3]}" x2="${a[0]}" y2="${a[1]}" stroke="#12161d" stroke-width="1.8"/><circle cx="${a[0]}" cy="${a[1]}" r="3.2" fill="#12161d"/><circle cx="${a[2]}" cy="${a[3]}" r="11" fill="#12161d"/><text x="${a[2]}" y="${a[3] + 4.5}" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">X</text>` : '';
+    if (kind === 'plant') {
+      const A = {wall:[270,100,304,100], vacuole:[180,98,180,13], chloroplast:[118,54,118,13], nucleus:[82,132,16,132], cytoplasm:[82,88,16,88]}[part];
+      const chl = [[84,56],[118,54],[158,52],[198,52],[238,58],[245,100],[238,142],[200,150],[160,150],[122,150]].map(p => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="9" ry="6" fill="#15803d"/>`).join('');
+      const mit = [[234,80],[226,124],[141,139]].map(p => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="6" ry="3.5" fill="#f59e0b" stroke="#b45309"/>`).join('');
+      return `<svg viewBox="0 0 320 200" role="img" aria-label="Diagram of a plant cell with one part labelled X"><rect x="50" y="30" width="220" height="140" rx="16" fill="#fdf3c4" stroke="#4d7c0f" stroke-width="8"/><rect x="57" y="37" width="206" height="126" rx="11" fill="none" stroke="#c2410c" stroke-width="2"/><rect x="105" y="68" width="118" height="64" rx="30" fill="#bfdbfe" stroke="#3b82f6" stroke-width="2"/>${chl}${mit}<circle cx="82" cy="132" r="13" fill="#7c4a1e"/>${mark(A)}</svg>`;
+    }
+    const pts = [];
+    for (let i = 0; i < 72; i++) { const th = i / 72 * 2 * Math.PI, r = 96 + 9 * Math.sin(3 * th + 0.6) + 5 * Math.cos(5 * th); pts.push(r1(160 + r * Math.cos(th)) + ',' + r1(100 + 0.68 * r * Math.sin(th))); }
+    const A = {membrane:[74.1,100,20,100], nucleus:[172,100,302,100], cytoplasm:[152,146,152,186]}[part];
+    const mit = [[118,72,-25],[222,128,30],[112,138,10],[226,70,-15]].map(p => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="10" ry="5" transform="rotate(${p[2]} ${p[0]} ${p[1]})" fill="#f59e0b" stroke="#b45309"/>`).join('');
+    return `<svg viewBox="0 0 320 200" role="img" aria-label="Diagram of an animal cell with one part labelled X"><polygon points="${pts.join(' ')}" fill="#fde2d2" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>${mit}<circle cx="172" cy="100" r="22" fill="#6d3b7a"/>${mark(A)}</svg>`;
+  }
+};
+const figHTML = q => { if (!q.fig || !FIG[q.fig[0]]) return ''; return `<div class="fig">${FIG[q.fig[0]].apply(FIG, q.fig.slice(1))}</div>`; };
+
+const TM = {};
+T.forEach(t => { TM[t[0]] = {id:t[0], s:t[1], code:t[2], n:t[3], ar:t[4], pg:t[5]}; });
+const hid = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0; return h.toString(36); };
+const QS = BANK.filter(q => TM[q.t]).map(q => Object.assign({}, q, {id: q.t + hid(q.k + q.q + (q.fig ? JSON.stringify(q.fig) : '')), max: q.k === 'sa' ? q.m : 1}));
+const QM = {};
+QS.forEach(q => { QM[q.id] = q; });
+
+/* Progress: st.q[id] is 1 when the last answer earned full marks, 0 when it did not. Saved in this browser only. */
+const KEY = 's7-exam-progress-v1', QKEY = 's7-exam-session-v1', SKEY = 's7-exam-setup-v1';
+let st = {q:{}};
+try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && v.q && typeof v.q === 'object') st = v; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+let ui = {view:'home', mode:'practice', kind:'all', len:20, quiz:null, reset:false};
+const app = document.getElementById('app');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+const pct = (c, n) => n ? Math.round(c / n * 100) : 0;
+const marks = n => n + (n === 1 ? ' mark' : ' marks');
+const kindOK = q => ui.kind === 'all' || (ui.kind === 'mc' ? q.k === 'mc' : q.k !== 'mc');
+const mistakes = () => Object.keys(st.q).filter(id => QM[id] && st.q[id] === 0);
+
+/* Marking typed answers */
+const norm = s => String(s).toLowerCase().replace(/[’']/g, '').replace(/[−–—]/g, '-').replace(/[^a-z0-9.\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const dist = (a, b) => {
+  const m = a.length, n = b.length, d = [];
+  for (let i = 0; i <= m; i++) d[i] = [i];
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[m][n];
+};
+/* 0 = wrong, 1 = right, 2 = right apart from a small spelling slip (same first letter, one or two letters out) */
+function textMatch(v, accepted) {
+  const x = norm(v); if (!x) return 0;
+  const y = x.replace(/^(the|a|an|its|it is|its called|called) /, '');
+  let best = 0;
+  for (const a0 of accepted) {
+    const a = norm(a0);
+    if (x === a || y === a || (' ' + x + ' ').indexOf(' ' + a + ' ') >= 0) return 1;
+    const tol = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0;
+    if (tol && y[0] === a[0] && dist(y, a) <= tol) best = 2;
+  }
+  return best;
+}
+function parseNum(v) {
+  let s = String(v).trim().replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/^[x×*]/i, '');
+  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?(\D|$)/.test(s)) s = s.replace(/,/g, ''); else s = s.replace(',', '.');
+  const m = s.match(/^-?(\d+\.?\d*|\.\d+)/);
+  return m ? parseFloat(m[0]) : NaN;
+}
+function answered(z, id) { const a = z.ans[id]; return QM[id].k === 'mc' ? a != null : String(a == null ? '' : a).trim() !== ''; }
+function mark(z, id) {
+  const q = QM[id], a = z.ans[id];
+  if (q.k === 'mc') return a === 0 ? 1 : 0;
+  if (q.k === 'fill') return z.over[id] || textMatch(a == null ? '' : a, q.a) ? 1 : 0;
+  if (q.k === 'num') { const x = parseNum(a == null ? '' : a); return !isNaN(x) && Math.abs(x - q.n) <= (q.tol != null ? q.tol : Math.abs(q.n) * 1e-9 + 1e-9) ? 1 : 0; }
+  return Math.min(q.m, (z.ticks[id] || []).filter(Boolean).length);
+}
+const correct = q => q.k === 'mc' ? q.o[0] : q.k === 'fill' ? q.a[0] : (q.pre || '') + q.n + (q.u ? ' ' + q.u : '');
+function record(id) { const z = ui.quiz; if (z && QM[id]) st.q[id] = mark(z, id) >= QM[id].max ? 1 : 0; }
+function totals(z) { let got = 0, tot = 0; z.ids.forEach(id => { got += mark(z, id); tot += QM[id].max; }); return [got, tot]; }
+
+/* Choosing questions: an even spread across the lessons, with questions not yet answered correctly first. */
+function pickIds(lessons, n) {
+  const by = {};
+  shuffle(QS.filter(q => lessons.indexOf(q.t) >= 0 && kindOK(q))).forEach(q => { (by[q.t] = by[q.t] || []).push(q); });
+  Object.keys(by).forEach(k => { by[k].sort((x, y) => (st.q[x.id] === 1 ? 1 : 0) - (st.q[y.id] === 1 ? 1 : 0)); });
+  const keys = shuffle(Object.keys(by)), out = [], want = n || Infinity;
+  for (let more = true; more && out.length < want;) {
+    more = false;
+    for (const k of keys) { const q = by[k].shift(); if (!q) continue; out.push(q.id); more = true; if (out.length >= want) break; }
+  }
+  return shuffle(out);
+}
+function startQuiz(ids, mode, title) {
+  if (!ids.length) return;
+  const ord = {};
+  ids.forEach(id => { if (QM[id].k === 'mc') ord[id] = shuffle(QM[id].o.map((o, i) => i)); });
+  ui.quiz = {mode:mode, title:title, ids:ids, i:0, ans:{}, ord:ord, chk:{}, ticks:{}, over:{}, rev:[], confirm:false, done:false};
+  ui.view = 'quiz'; render(); window.scrollTo(0, 0);
+}
+function finishQuiz() {
+  const z = ui.quiz; if (!z || z.done) return;
+  z.ids.forEach(id => { z.chk[id] = 1; record(id); });
+  save();
+  z.rev = z.ids.filter(id => mark(z, id) < QM[id].max);
+  z.done = true; z.confirm = false; ui.view = 'result'; render(); window.scrollTo(0, 0);
+}
+
+function resumeBar() {
+  const z = ui.quiz;
+  if (!z || z.done) return '';
+  return `<div class="resume"><span>In progress: <b>${esc(z.title)}</b>, question ${z.i + 1} of ${z.ids.length}</span><button class="btn pri" data-act="resume">Resume</button></div>`;
+}
+
+function vHome() {
+  const nw = mistakes().length;
+  const count = ids => QS.filter(q => ids.indexOf(q.t) >= 0 && kindOK(q)).length;
+  const chip = (g, k, label) => `<button class="chip ${ui[g] === k ? 'on' : ''}" data-act="set" data-g="${g}" data-k="${k}" aria-pressed="${ui[g] === k}">${esc(label)}</button>`;
+  const sets = `<div class="sets">
+<div class="set"><h3 id="h-mode">How to answer</h3><div class="chips" role="group" aria-labelledby="h-mode">${chip('mode', 'practice', 'Practice')}${chip('mode', 'exam', 'Exam')}</div><p class="small">${ui.mode === 'exam' ? 'Exam: no answers until you finish. Then everything is marked.' : 'Practice: you see the answer and an explanation after each question.'}</p></div>
+<div class="set"><h3 id="h-kind">Question types</h3><div class="chips" role="group" aria-labelledby="h-kind">${chip('kind', 'all', 'Mixed')}${chip('kind', 'mc', 'Multiple choice')}${chip('kind', 'wr', 'Written')}</div><p class="small">${ui.kind === 'mc' ? 'Only multiple-choice questions.' : ui.kind === 'wr' ? 'Only typed answers: missing words, calculations and longer answers.' : 'Multiple choice, missing words, calculations and longer answers.'}</p></div>
+<div class="set"><h3 id="h-len">Number of questions</h3><div class="chips" role="group" aria-labelledby="h-len">${[10, 20, 30, 0].map(n => chip('len', n, n ? String(n) : 'All')).join('')}</div><p class="small">${ui.len ? 'Questions you have not answered correctly yet come first.' : 'Every question in the lesson or subject you choose.'}</p></div>
+</div>`;
+  const groups = [['all', 'Everything', 'all', T.map(t => t[0])]].concat(Object.keys(SUB).map(k => [k, SUB[k][0], SUB[k][1], T.filter(t => t[1] === k).map(t => t[0])]));
+  const mixes = groups.map(g => {
+    const n = count(g[3]), m = ui.len ? Math.min(ui.len, n) : n;
+    return `<button class="mix ${g[2]}" data-act="mix" data-k="${g[0]}" ${n ? '' : 'disabled'}><b>${esc(g[1])}</b><span>${m < n ? m + ' random questions from ' + n : 'All ' + n + ' questions, shuffled'}</span></button>`;
+  }).join('');
+  const chapters = Object.keys(SUB).map(k => {
+    const rows = T.filter(t => t[1] === k).map(t => {
+      const all = QS.filter(q => q.t === t[0]), n = all.filter(kindOK).length, c = all.filter(q => st.q[q.id] === 1).length;
+      return `<button class="lesson" data-act="topic" data-k="${t[0]}" ${n ? '' : 'disabled'}><span class="disc">${t[2]}</span><span class="lt"><b>${esc(t[3])}</b><span class="ar" dir="rtl" lang="ar">${esc(t[4])}</span><span class="lm">Pages ${t[5]} · ${n} question${n === 1 ? '' : 's'}</span><span class="meter"><i style="width:${pct(c, all.length)}%"></i></span><span class="lm">${c ? c + ' of ' + all.length + ' answered correctly' : 'Not started'}</span></span><span class="go" aria-hidden="true">›</span></button>`;
+    }).join('');
+    return `<section class="chapter ${SUB[k][1]}"><h3><span>${esc(SUB[k][0])}</span><small>Pages ${SUB[k][2]}</small></h3>${rows}</section>`;
+  }).join('');
+  const any = Object.keys(st.q).length > 0;
+  const reset = !any ? '' : ui.reset
+    ? '<div class="row" style="margin-top:22px">Reset all saved progress? <button class="btn" data-act="resetyes">Yes, reset</button><button class="btn" data-act="resetno">Cancel</button></div>'
+    : '<div class="row" style="margin-top:22px"><button class="link" data-act="reset">Reset my progress</button></div>';
+  return `${resumeBar()}<h1>Choose what to practise</h1><p class="lead">${QS.length} exam-style questions on the ${T.length} lessons in your Student Book. Start a random mix or pick one lesson. Every answer comes with an explanation.</p>${sets}<h2>Random mix</h2><div class="mixes">${mixes}</div><div class="row" style="margin-top:12px"><button class="btn" data-act="mist" ${nw ? '' : 'disabled'}>Practise my mistakes (${nw})</button></div><h2>One lesson</h2><div class="chapters">${chapters}</div>${reset}<p class="note">A study aid for the Science 7 Student Book: Biology pages 22–31, Chemistry pages 92–101 and Physics pages 152–161. The questions were written for this page. They are not taken from the book or from a real exam paper. Your progress is saved in this browser only.</p>`;
+}
+
+function scheme(z, id, live) {
+  const q = QM[id], tk = z.ticks[id] || [], any = q.pts.length > q.m;
+  const rows = q.pts.map((p, k) => `<label class="pt"><input type="checkbox" id="t-${id}-${k}" data-tick="${id}" data-k="${k}" ${tk[k] ? 'checked' : ''}><span>${rich(p)}</span></label>`).join('');
+  return `<div class="scheme" ${live ? 'id="fb"' : ''}><strong>Mark scheme</strong><p class="small">${any ? 'Any ' + q.m + ' of these points. ' : ''}Tick each point you made. Each tick is 1 mark.</p>${rows}${q.e ? `<p class="ex">${rich(q.e)}</p>` : ''}<p class="got"><span data-got="${id}">${mark(z, id)}</span> / ${marks(q.m)}</p></div>`;
+}
+function typedFb(z, id, praise) {
+  const q = QM[id], v = String(z.ans[id] == null ? '' : z.ans[id]).trim(), ok = mark(z, id) === 1;
+  const close = ok && q.k === 'fill' && !z.over[id] && textMatch(v, q.a) === 2;
+  const head = ok ? (close ? 'Correct. Check the spelling.' : praise) : v ? 'Not quite.' : 'No answer typed.';
+  const over = !ok && q.k === 'fill' && v ? `<button class="link" data-act="over" data-k="${id}">My answer means the same: count it as correct</button>` : '';
+  return `<div class="fb ${ok ? 'good' : 'poor'}" id="fb" aria-live="polite"><strong>${head}</strong>${ok && !close ? '' : `<p>The answer is: <b>${esc(correct(q))}</b></p>`}<p>${rich(q.e)}</p>${over}</div>`;
+}
+
+function vQuiz() {
+  const z = ui.quiz; if (!z) return vHome();
+  const id = z.ids[z.i], q = QM[id], tm = TM[q.t], sb = SUB[tm.s], ex = z.mode === 'exam';
+  const shown = !ex && !!z.chk[id], got = mark(z, id), a = z.ans[id], last = z.i === z.ids.length - 1;
+  const nAns = z.ids.filter(x => answered(z, x)).length;
+  const kind = q.k === 'mc' ? 'Multiple choice' : q.k === 'sa' ? 'Written answer' : q.k === 'num' ? 'Number answer' : 'Short answer';
+  const top = `<div class="qtop stick"><button class="back" data-act="quit">← Lessons</button><span class="tag ${sb[1]}">${tm.code} ${esc(tm.n)}</span><span class="count">Question ${z.i + 1} of ${z.ids.length}</span></div><div class="bar"><i id="bar" style="width:${pct(ex ? nAns : z.i + (shown ? 1 : 0), z.ids.length)}%"></i></div>`;
+  const card = `<div class="qcard"><p class="qmeta">${kind} · ${marks(q.max)}</p><p class="qtext">${rich(q.q)}</p>${figHTML(q)}</div>`;
+  const praise = ['Correct!', 'Spot on!', 'Nice work!', 'Exactly right!'][z.i % 4];
+  let body = '', fb = '';
+  if (q.k === 'mc') {
+    body = `<div class="opts">${z.ord[id].map((oi, k) => {
+      let c = '', mk = '';
+      if (shown) {
+        if (oi === 0) { c = 'ok'; mk = '<em aria-label="correct answer">✓</em>'; }
+        else if (oi === a) { c = 'bad'; mk = '<em aria-label="your answer">✗</em>'; }
+        else c = 'dim';
+      } else if (ex && oi === a) c = 'sel';
+      return `<button class="opt ${c}" data-act="pick" data-k="${k}" ${shown ? 'disabled' : ''} ${ex ? `aria-pressed="${oi === a}"` : ''}><b>${'ABCD'[k]}</b><span>${rich(q.o[oi])}</span>${mk}</button>`;
+    }).join('')}</div>`;
+    if (shown) fb = `<div class="fb ${got ? 'good' : 'poor'}" id="fb" aria-live="polite"><strong>${got ? praise : 'Not quite.'}</strong>${got ? '' : `<p>The answer is: <b>${rich(q.o[0])}</b></p>`}<p>${rich(q.e)}</p></div>`;
+  } else if (q.k === 'sa') {
+    body = `<textarea class="inp area" id="ans" rows="4" ${shown ? 'readonly' : ''} aria-label="Your answer" placeholder="Write your answer here, or on paper.">${esc(a == null ? '' : a)}</textarea>`;
+    if (!ex && !shown) body += '<button class="btn pri wide" data-act="check">Show the mark scheme</button>';
+    if (shown) fb = scheme(z, id, true);
+  } else {
+    body = `<div class="ansrow">${q.pre ? `<span class="unit">${esc(q.pre)}</span>` : ''}<input class="inp" id="ans" type="text" ${q.k === 'num' ? 'inputmode="decimal"' : ''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(a == null ? '' : a)}" ${shown ? 'disabled' : ''} aria-label="Your answer" placeholder="${q.k === 'num' ? 'Type a number' : 'Type your answer'}">${q.u ? `<span class="unit">${esc(q.u)}</span>` : ''}</div>`;
+    if (!ex && !shown) body += '<button class="btn pri wide" data-act="check">Check answer</button>';
+    if (shown) fb = typedFb(z, id, praise);
+  }
+  let after = fb;
+  if (ex) {
+    const left = z.ids.length - nAns;
+    const grid = z.ids.map((x, k) => `<button class="${answered(z, x) ? 'done' : ''} ${k === z.i ? 'cur' : ''}" data-act="go" data-k="${k}" aria-label="Question ${k + 1}">${k + 1}</button>`).join('');
+    const conf = z.confirm ? `<div class="confirm"><p>${left ? 'You have ' + left + ' unanswered question' + (left > 1 ? 's' : '') + '.' : 'All questions are answered.'} Finish and see your marks?</p><div class="row"><button class="btn pri" data-act="finishyes">Finish now</button><button class="btn" data-act="finishno">Keep going</button></div></div>` : '';
+    after = `<div class="nav"><button class="btn" data-act="prev" ${z.i ? '' : 'disabled'}>← Previous</button><button class="btn pri" data-act="next" ${last ? 'disabled' : ''}>Next →</button><button class="btn fin" data-act="finish">Finish exam</button></div>${conf}<p class="small"><span id="nans">${nAns}</span> of ${z.ids.length} answered. Tap a number to jump to that question.</p><div class="numgrid" id="grid">${grid}</div>`;
+  } else if (shown) after += `<button class="btn pri wide" data-act="next">${last ? 'See my score' : 'Next question'}</button>`;
+  return `<div class="qwrap">${top}${card}${body}${after}</div>`;
+}
+
+const verdict = p => p >= 85 ? 'Excellent work.' : p >= 60 ? 'Good effort. Read the explanations for the ones you missed.' : 'Keep going: read each explanation below, then try the misses again.';
+function bars(z) {
+  const subs = {};
+  z.ids.forEach(id => { subs[TM[QM[id].t].s] = 1; });
+  const multi = Object.keys(subs).length > 1, by = {};
+  z.ids.forEach(id => {
+    const tm = TM[QM[id].t], k = multi ? tm.s : tm.id;
+    by[k] = by[k] || [0, 0, multi ? SUB[tm.s][0] : tm.code + ' ' + tm.n, SUB[tm.s][1]];
+    by[k][0] += mark(z, id); by[k][1] += QM[id].max;
+  });
+  const keys = (multi ? Object.keys(SUB) : T.map(t => t[0])).filter(k => by[k]);
+  if (keys.length < 2) return '';
+  return keys.map(k => `<div class="r"><span>${esc(by[k][2])}</span><span class="track"><i class="${by[k][3]}" style="width:${pct(by[k][0], by[k][1])}%"></i></span><span class="v">${by[k][0]} / ${by[k][1]}</span></div>`).join('');
+}
+function reviewItem(z, id) {
+  const q = QM[id], tm = TM[q.t], a = z.ans[id], v = String(a == null ? '' : a).trim(), g = mark(z, id);
+  let body;
+  if (q.k === 'mc') body = `<p>Your answer: <span class="bad-t">${a == null ? 'not answered' : rich(q.o[a])}</span></p><p>Correct answer: <b class="ok-t">${rich(q.o[0])}</b></p><p class="ex">${rich(q.e)}</p>`;
+  else if (q.k === 'sa') body = `<p>Your answer: ${v ? `<span class="mine">${esc(v)}</span>` : '<span class="mute">nothing typed. If you wrote it on paper, mark that answer.</span>'}</p>${scheme(z, id, false)}`;
+  else body = `<p>Your answer: <span class="${g ? 'ok-t' : 'bad-t'}">${v ? esc(v) : 'not answered'}</span>${g && z.over[id] ? ' (counted as correct)' : ''}</p><p>Correct answer: <b class="ok-t">${esc(correct(q))}</b></p><p class="ex">${rich(q.e)}</p>${!g && q.k === 'fill' && v ? `<button class="link" data-act="over" data-k="${id}">My answer means the same: count it as correct</button>` : ''}`;
+  return `<li><span class="tag ${SUB[tm.s][1]}">${tm.code} ${esc(tm.n)}</span><span class="qm">${marks(q.max)}</span><p class="mq">${rich(q.q)}</p>${figHTML(q)}${body}</li>`;
+}
+function vResult() {
+  const z = ui.quiz; if (!z) return vHome();
+  const t = totals(z), p = pct(t[0], t[1]);
+  const nsa = z.mode === 'exam' ? z.ids.filter(id => QM[id].k === 'sa').length : 0;
+  const need = nsa ? `<div class="fb"><strong>Now mark your written answers.</strong><p>${nsa === 1 ? 'There is 1 written answer' : 'There are ' + nsa + ' written answers'} in the list below. Tick each mark-scheme point you made, and your score goes up as you tick.</p></div>` : '';
+  const miss = z.ids.some(id => mark(z, id) < QM[id].max);
+  return `<div class="qwrap"><p class="small">${esc(z.title)} · ${z.mode === 'exam' ? 'Exam' : 'Practice'}</p><div class="score"><b id="sc">${t[0]}</b><span> / ${marks(t[1])}</span></div><p class="lead" id="msg">${p}%. ${verdict(p)}</p><div class="subbars" id="bars">${bars(z)}</div>${need}<div class="row"><button class="btn pri" data-act="retry" id="retry" ${miss ? '' : 'hidden'}>Try the ones I missed again</button><button class="btn" data-act="home">Back to lessons</button></div>${z.rev.length ? `<h2>Questions to review</h2><ol class="miss">${z.rev.map(id => reviewItem(z, id)).join('')}</ol>` : '<p class="lead">No mistakes this time.</p>'}</div>`;
+}
+/* After a tick on the results page: update the score in place, so the list does not jump. */
+function patchResult() {
+  const z = ui.quiz, t = totals(z), p = pct(t[0], t[1]);
+  const sc = document.getElementById('sc'), msg = document.getElementById('msg'), bs = document.getElementById('bars'), rt = document.getElementById('retry');
+  if (sc) sc.textContent = t[0];
+  if (msg) msg.textContent = p + '%. ' + verdict(p);
+  if (bs) bs.innerHTML = bars(z);
+  if (rt) rt.hidden = !z.ids.some(id => mark(z, id) < QM[id].max);
+}
+
+function render() {
+  const v = ui.view;
+  app.innerHTML = v === 'quiz' ? vQuiz() : v === 'result' ? vResult() : vHome();
+  saveQuiz();
+}
+/* Keeps the current quiz or exam (and its results) so a reloaded page picks up where it left off. */
+function saveQuiz() { try { if (ui.quiz) localStorage.setItem(QKEY, JSON.stringify(ui.quiz)); else localStorage.removeItem(QKEY); } catch (e) {} }
+function saveSetup() { try { localStorage.setItem(SKEY, JSON.stringify({mode:ui.mode, kind:ui.kind, len:ui.len})); } catch (e) {} }
+const validQuiz = z => !!z && Array.isArray(z.ids) && z.ids.length > 0 && z.ids.every(id => QM[id]) && !!z.ans && !!z.ord && !!z.chk && !!z.ticks && !!z.over && Array.isArray(z.rev) && z.i >= 0 && z.i < z.ids.length && z.ids.every(id => QM[id].k !== 'mc' || Array.isArray(z.ord[id]));
+const showFb = () => { const fb = document.getElementById('fb'); if (fb && fb.scrollIntoView) fb.scrollIntoView({block:'nearest'}); };
+const lessonsOf = k => k === 'all' ? T.map(t => t[0]) : T.filter(t => t[1] === k).map(t => t[0]);
+
+const act = {
+  set: d => { ui[d.g] = d.g === 'len' ? +d.k : d.k; saveSetup(); render(); },
+  mix: d => startQuiz(pickIds(lessonsOf(d.k), ui.len), ui.mode, d.k === 'all' ? 'Everything' : SUB[d.k][0]),
+  topic: d => startQuiz(pickIds([d.k], ui.len), ui.mode, TM[d.k].code + ' ' + TM[d.k].n),
+  mist: () => { const ids = shuffle(mistakes()); startQuiz(ui.len ? ids.slice(0, ui.len) : ids, 'practice', 'My mistakes'); },
+  resume: () => { if (!ui.quiz) return; ui.view = ui.quiz.done ? 'result' : 'quiz'; render(); window.scrollTo(0, 0); },
+  pick: d => {
+    const z = ui.quiz; if (!z || z.done || ui.view !== 'quiz') return;
+    const id = z.ids[z.i]; if (QM[id].k !== 'mc') return;
+    const oi = z.ord[id][+d.k]; if (oi == null) return;
+    if (z.mode === 'exam') { z.ans[id] = oi; z.confirm = false; render(); return; }
+    if (z.chk[id]) return;
+    z.ans[id] = oi; z.chk[id] = 1; record(id); save(); render(); showFb();
+  },
+  check: () => {
+    const z = ui.quiz; if (!z || z.done || z.mode === 'exam' || ui.view !== 'quiz') return;
+    const id = z.ids[z.i]; if (QM[id].k === 'mc' || z.chk[id]) return;
+    const el = document.getElementById('ans'); if (el) z.ans[id] = el.value;
+    z.chk[id] = 1; record(id); save(); render(); showFb();
+  },
+  over: d => { const z = ui.quiz; if (!z || !QM[d.k] || QM[d.k].k !== 'fill') return; z.over[d.k] = 1; record(d.k); save(); render(); if (ui.view === 'quiz') showFb(); },
+  next: () => {
+    const z = ui.quiz; if (!z || z.done || ui.view !== 'quiz') return;
+    if (z.mode !== 'exam' && !z.chk[z.ids[z.i]]) return;
+    if (z.i < z.ids.length - 1) { z.i++; z.confirm = false; render(); window.scrollTo(0, 0); }
+    else if (z.mode !== 'exam') finishQuiz();
+  },
+  prev: () => { const z = ui.quiz; if (z && !z.done && z.i > 0) { z.i--; z.confirm = false; render(); window.scrollTo(0, 0); } },
+  go: d => { const z = ui.quiz; if (z && !z.done && z.ids[+d.k]) { z.i = +d.k; z.confirm = false; render(); window.scrollTo(0, 0); } },
+  finish: () => { const z = ui.quiz; if (!z || z.done) return; z.confirm = true; render(); const c = document.querySelector('.confirm'); if (c && c.scrollIntoView) c.scrollIntoView({block:'nearest'}); },
+  finishyes: () => finishQuiz(),
+  finishno: () => { if (ui.quiz) { ui.quiz.confirm = false; render(); } },
+  quit: () => { ui.view = 'home'; render(); window.scrollTo(0, 0); },
+  home: () => { if (ui.quiz && ui.quiz.done) ui.quiz = null; ui.view = 'home'; render(); window.scrollTo(0, 0); },
+  retry: () => { const z = ui.quiz; if (!z) return; startQuiz(shuffle(z.ids.filter(id => mark(z, id) < QM[id].max)), 'practice', 'Retry: ' + z.title.replace(/^Retry: /, '')); },
+  reset: () => { ui.reset = true; render(); },
+  resetyes: () => { st = {q:{}}; save(); ui.reset = false; render(); },
+  resetno: () => { ui.reset = false; render(); }
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const f = act[b.dataset.act];
+  if (f) f(b.dataset);
+});
+/* Typing an answer: keep it as it is typed, without redrawing the page. */
+document.addEventListener('input', e => {
+  const t = e.target; if (!t || t.id !== 'ans') return;
+  const z = ui.quiz; if (!z || z.done || ui.view !== 'quiz') return;
+  const id = z.ids[z.i];
+  z.ans[id] = t.value; saveQuiz();
+  if (z.mode !== 'exam') return;
+  const n = z.ids.filter(x => answered(z, x)).length, el = document.getElementById('nans'), bar = document.getElementById('bar'), g = document.getElementById('grid');
+  if (el) el.textContent = n;
+  if (bar) bar.style.width = pct(n, z.ids.length) + '%';
+  if (g && g.children[z.i]) g.children[z.i].classList.toggle('done', answered(z, id));
+});
+/* Ticking a mark-scheme point */
+document.addEventListener('change', e => {
+  const t = e.target; if (!t || !t.dataset || t.dataset.tick == null) return;
+  const z = ui.quiz, id = t.dataset.tick; if (!z || !QM[id]) return;
+  (z.ticks[id] = z.ticks[id] || [])[+t.dataset.k] = t.checked;
+  record(id); save(); saveQuiz();
+  document.querySelectorAll('[data-got="' + id + '"]').forEach(el => { el.textContent = mark(z, id); });
+  if (ui.view === 'result') patchResult();
+});
+document.addEventListener('keydown', e => {
+  const z = ui.quiz;
+  if (ui.view !== 'quiz' || !z || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target, tag = t && t.tagName;
+  if (tag === 'TEXTAREA') return;
+  if (tag === 'INPUT') { if (e.key === 'Enter' && t.id === 'ans') { e.preventDefault(); if (z.mode === 'exam') act.next(); else act.check(); } return; }
+  const k = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
+  if (k >= 0 && e.key.length === 1) { act.pick({k:String(k)}); return; }
+  if ((e.key === 'Enter' || e.key === 'ArrowRight') && !(t.closest && t.closest('button'))) act.next();
+});
+
+try {
+  const s = JSON.parse(localStorage.getItem(SKEY) || 'null');
+  if (s) {
+    if (s.mode === 'exam' || s.mode === 'practice') ui.mode = s.mode;
+    if (['all', 'mc', 'wr'].indexOf(s.kind) >= 0) ui.kind = s.kind;
+    if ([0, 10, 20, 30].indexOf(s.len) >= 0) ui.len = s.len;
+  }
+  const zq = JSON.parse(localStorage.getItem(QKEY) || 'null');
+  if (validQuiz(zq)) { ui.quiz = zq; ui.view = zq.done ? 'result' : 'quiz'; }
+} catch (e) {}
+
+window.claude?.hot?.snapshot?.(() => ({ui: ui}));
+const start = d => {
+  if (d && d.ui && typeof d.ui === 'object') {
+    ui = Object.assign(ui, d.ui);
+    if (ui.quiz && !validQuiz(ui.quiz)) { ui.quiz = null; ui.view = 'home'; }
+  }
+  render();
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
